@@ -348,7 +348,7 @@ export default function Admin() {
                   required
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  placeholder="admin@margeylabs.com"
+                  placeholder="admin@margeylabs.in"
                   disabled={isSubmitting}
                 />
               </div>
@@ -499,7 +499,7 @@ export default function Admin() {
                   required
                   value={resetEmail}
                   onChange={e => setResetEmail(e.target.value)}
-                  placeholder="admin@margeylabs.com"
+                  placeholder="admin@margeylabs.in"
                   style={{ width: '100%', padding: '10px 12px', background: '#1E293B', border: '1px solid #334155', borderRadius: '6px', color: '#fff', fontSize: '13px', marginBottom: '16px' }}
                 />
                 <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end' }}>

@@ -50,8 +50,8 @@ export default function Contact() {
   };
 
   const address = settings?.address || '4th Floor, Cyber Gateway Tower B, HITEC City, Bengaluru, Telangana 500081, India';
-  const email = settings?.email || 'hello@margeylabs.com';
-  const partnersEmail = settings?.partnersEmail || 'partners@margeylabs.com';
+  const email = settings?.email || 'hello@margeylabs.in';
+  const partnersEmail = settings?.partnersEmail || 'partners@margeylabs.in';
   const phone = settings?.phone || '+91 40 4567 8900';
   const mapUrl = settings?.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 

@@ -177,7 +177,7 @@ export default function AdminSettings() {
                   name="email" 
                   value={formData.email || ''} 
                   onChange={handleChange} 
-                  placeholder="hello@margeylabs.com" 
+                  placeholder="hello@margeylabs.in" 
                 />
               </div>
               <div className="form-group">
@@ -187,7 +187,7 @@ export default function AdminSettings() {
                   name="partnersEmail" 
                   value={formData.partnersEmail || ''} 
                   onChange={handleChange} 
-                  placeholder="partners@margeylabs.com" 
+                  placeholder="partners@margeylabs.in" 
                 />
               </div>
               <div className="form-group">

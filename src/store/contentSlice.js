@@ -172,8 +172,8 @@ export const defaultInitialData = {
     
     // Contact & Office Information
     address: "4th Floor, Cyber Gateway Tower B, HITEC City, Bengaluru, Telangana 500081, India",
-    email: "hello@margeylabs.com",
-    partnersEmail: "partners@margeylabs.com",
+    email: "hello@margeylabs.in",
+    partnersEmail: "partners@margeylabs.in",
     phone: "+91 40 4567 8900",
     hours: "Monday – Friday, 9:30am – 6:30pm IST",
     mapLocationName: "HITEC City, Bengaluru",
