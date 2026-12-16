@@ -9,12 +9,12 @@ export default function About() {
   const aboutLead = settings?.aboutLead || "Margey Labs Pvt Limited was started by engineers who were tired of prototypes that never left the lab. We work on a small number of projects at a time, in-house, until they're something a real customer can rely on.";
 
   const companyName = settings?.companyName || 'Margey Labs Pvt Limited';
-  const address = settings?.address || '4th Floor, Cyber Gateway Tower B, HITEC City, Bengaluru, Telangana 500081, India';
+  const address = settings?.address || '4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037';
   const email = settings?.email || 'hello@margeylabs.in';
   const phone = settings?.phone || '+91 40 4567 8900';
   const hours = settings?.hours || 'Monday – Friday, 9:30am – 6:30pm IST';
-  const mapLocationName = settings?.mapLocationName || 'HITEC City, Bengaluru';
-  const mapCoordinates = settings?.mapCoordinates || '17.4483° N, 78.3915° E • Deep-Tech Hub';
+  const mapLocationName = settings?.mapLocationName || 'Marathahalli, Bengaluru';
+  const mapCoordinates = settings?.mapCoordinates || '12.9569° N, 77.7011° E • Outer Ring Road';
 
   const defaultValues = [
     { title: "Prototype early", text: "Working hardware or code beats a spec document. We build the smallest real thing first." },

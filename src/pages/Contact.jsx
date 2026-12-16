@@ -49,7 +49,7 @@ export default function Contact() {
     }
   };
 
-  const address = settings?.address || '4th Floor, Cyber Gateway Tower B, HITEC City, Bengaluru, Telangana 500081, India';
+  const address = settings?.address || '4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037';
   const email = settings?.email || 'hello@margeylabs.in';
   const partnersEmail = settings?.partnersEmail || 'partners@margeylabs.in';
   const phone = settings?.phone || '+91 40 4567 8900';

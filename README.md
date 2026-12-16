@@ -15,7 +15,7 @@
   - Deep-dive project case studies with custom hero banners, challenge specs, technical approach, and impact telemetry.
 - **Labs & Capabilities**: 6 research labs with bespoke SVG vector squircle icons.
 - **Company Story & Milestones**: Interactive historical timeline, core engineering values, and leadership team.
-- **Interactive Bengaluru R&D Lab Card**: Office location in Cyber Gateway, HITEC City, Bengaluru with map coordinates and pin.
+- **Interactive Bengaluru R&D Lab Card**: Office location in GR Arcade, Outer Ring Road, Marathahalli, Bengaluru with map coordinates and pin.
 - **Career Job Application Modal**:
   - Full credential fields (First Name, Surname, Email, Mobile, LinkedIn URL, GitHub URL, Skills, Cover Note).
   - Drag-and-drop resume/CV file upload (.pdf, .doc, .docx).

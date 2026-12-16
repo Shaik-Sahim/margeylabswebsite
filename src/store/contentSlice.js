@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { db, isFirebaseConfigured } from '../services/firebase'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 
-const LOCAL_STORAGE_KEY = 'ml_site_data_v2';
+const LOCAL_STORAGE_KEY = 'ml_site_data_v3';
 
 export const defaultInitialData = {
   capabilities: [
@@ -81,7 +81,7 @@ export const defaultInitialData = {
       featured: true,
       summary: "A smart-lighting platform with occupancy-aware, mesh-networked fixtures for industrial floors.",
       tags: ["Mesh Networking", "Embedded", "Product Design"],
-      year: "2021 – 2022",
+      year: "2023 – 2024",
       client: "Internal product, later licensed",
       role: "End-to-end product development",
       status: "Licensed to manufacturing partner",
@@ -143,10 +143,10 @@ export const defaultInitialData = {
     { id: "role-5", title: "Product Designer, Hardware", team: "Product Design", location: "Bengaluru · On-site", type: "Full-time", experience: "3 – 6 Years", description: "Lead industrial design, DFM optimization, rapid 3D prototyping, and rugged IP-rated enclosure development." }
   ],
   timeline: [
-    { year: "2019", title: "Margey Labs Founded", text: "Started as an embedded systems R&D lab in Bengaluru, prototyping custom hardware and bare-metal firmware." },
-    { year: "2021", title: "First In-House Products", text: "Expanded from client R&D to proprietary platforms, launching the Lumen Grid wireless mesh lighting system." },
-    { year: "2023", title: "Applied AI Lab Launch", text: "Formed a dedicated edge machine learning group and shipped Aether, our sub-5W computer vision runtime." },
-    { year: "2025", title: "Six Interdisciplinary Labs", text: "Grew to six specialized labs across AI, robotics, energy, security, health, and design under one agile studio." }
+    { year: "2023", title: "Margey Labs Founded", text: "Started as an embedded systems R&D lab in Bengaluru, prototyping custom hardware and bare-metal firmware." },
+    { year: "2024", title: "First In-House Products & Energy Systems", text: "Expanded from client R&D to proprietary platforms, launching the Lumen Grid wireless mesh lighting system and Voltra BMS." },
+    { year: "2025", title: "Applied AI Lab Launch", text: "Formed a dedicated edge machine learning group and shipped Aether, our sub-5W computer vision runtime." },
+    { year: "2026", title: "Six Interdisciplinary Labs", text: "Grew to six specialized labs across AI, robotics, energy, security, health, and design under one agile studio." }
   ],
   team: [
     { id: "team-1", name: "Dr. Arvind Varma", role: "Founder & CEO", bio: "15+ years in embedded systems, power architecture, and deep-tech commercialization.", avatar: "AV" },
@@ -171,14 +171,14 @@ export const defaultInitialData = {
     ctaBtnText: "Start a conversation →",
     
     // Contact & Office Information
-    address: "4th Floor, Cyber Gateway Tower B, HITEC City, Bengaluru, Telangana 500081, India",
+    address: "4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037",
     email: "hello@margeylabs.in",
     partnersEmail: "partners@margeylabs.in",
     phone: "+91 40 4567 8900",
     hours: "Monday – Friday, 9:30am – 6:30pm IST",
-    mapLocationName: "HITEC City, Bengaluru",
-    mapCoordinates: "17.4483° N, 78.3915° E • Deep-Tech Hub",
-    mapUrl: "https://maps.google.com/?q=Cyber+Gateway+HITEC+City+Bengaluru",
+    mapLocationName: "Marathahalli, Bengaluru",
+    mapCoordinates: "12.9569° N, 77.7011° E • Outer Ring Road",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=4th+Floor,+GR+Arcade,+92%2F9,+PR+Layout,+Outer+Ring+Road,+Marathahalli,+Bengaluru,+Karnataka+560037",
 
     // Footer & Social Links
     footerDescription: "Margey Labs Pvt Limited is an applied R&D studio designing AI, embedded, and robotics systems that ship.",
@@ -202,7 +202,7 @@ export const defaultInitialData = {
     careersCtaBtnText: "Send us a speculative note →",
 
     // Counters & Stats
-    statFounded: "2019",
+    statFounded: "2023",
     statProjects: "12+",
     statLabs: "6",
     statSectors: "4"

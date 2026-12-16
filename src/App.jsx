@@ -92,7 +92,7 @@ function App() {
 
     // Instant cross-tab real-time sync when admin changes anything
     const handleStorageChange = (e) => {
-      if (e.key === 'ml_site_data_v2') {
+      if (e.key === 'ml_site_data_v3') {
         dispatch(fetchContent());
       }
     };

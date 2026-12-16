@@ -167,7 +167,7 @@ export default function AdminSettings() {
                   name="address" 
                   value={formData.address || ''} 
                   onChange={handleChange} 
-                  placeholder="e.g. 4th Floor, Cyber Gateway Tower B, HITEC City, Bengaluru, Telangana 500081, India" 
+                  placeholder="e.g. 4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037" 
                 />
               </div>
               <div className="form-group">
@@ -217,7 +217,7 @@ export default function AdminSettings() {
                   name="mapLocationName" 
                   value={formData.mapLocationName || ''} 
                   onChange={handleChange} 
-                  placeholder="HITEC City, Bengaluru" 
+                  placeholder="Marathahalli, Bengaluru" 
                 />
               </div>
               <div className="form-group">
@@ -227,7 +227,7 @@ export default function AdminSettings() {
                   name="mapCoordinates" 
                   value={formData.mapCoordinates || ''} 
                   onChange={handleChange} 
-                  placeholder="17.4483° N, 78.3915° E • Deep-Tech Hub" 
+                  placeholder="12.9569° N, 77.7011° E • Outer Ring Road" 
                 />
               </div>
               <div className="form-group full">
