@@ -1,0 +1,115 @@
+import { useSelector } from 'react-redux';
+import { Link } from 'react-router-dom';
+
+export default function About() {
+  const { timeline, values, settings } = useSelector((state) => state.content);
+
+  const aboutEyebrow = settings?.aboutEyebrow || 'About Margey Labs';
+  const aboutTitle = settings?.aboutTitle || 'An R&D studio, not an agency. We keep what we build.';
+  const aboutLead = settings?.aboutLead || "Margey Labs Pvt Limited was started by engineers who were tired of prototypes that never left the lab. We work on a small number of projects at a time, in-house, until they're something a real customer can rely on.";
+
+  const companyName = settings?.companyName || 'Margey Labs Pvt Limited';
+  const address = settings?.address || '4th Floor, Cyber Gateway Tower B, HITEC City, Bengaluru, Telangana 500081, India';
+  const email = settings?.email || 'hello@margeylabs.com';
+  const phone = settings?.phone || '+91 40 4567 8900';
+  const hours = settings?.hours || 'Monday – Friday, 9:30am – 6:30pm IST';
+  const mapLocationName = settings?.mapLocationName || 'HITEC City, Bengaluru';
+  const mapCoordinates = settings?.mapCoordinates || '17.4483° N, 78.3915° E • Deep-Tech Hub';
+
+  const defaultValues = [
+    { title: "Prototype early", text: "Working hardware or code beats a spec document. We build the smallest real thing first." },
+    { title: "Own the outcome", text: "We stay with a project through field deployment and telemetry, not just the demo." },
+    { title: "Small teams, full scope", text: "Two or three senior engineers per lab, with the direct authority to make real decisions." },
+    { title: "Rigor over hype", text: "We publish what we measure on real hardware, including when an approach doesn't work." }
+  ];
+
+  const displayValues = values?.length ? values : defaultValues;
+
+  return (
+    <main id="about" className="screen active">
+      <section className="page-hero">
+        <div className="wrap">
+          <div className="eyebrow">{aboutEyebrow}</div>
+          <h1>{aboutTitle}</h1>
+          <p className="lead">{aboutLead}</p>
+        </div>
+      </section>
+
+      {/* Timeline */}
+      <section className="section-content">
+        <div className="wrap">
+          <div className="section-head">
+            <div className="eyebrow">How we got here</div>
+            <h2>Our Journey &amp; Milestones</h2>
+          </div>
+          <div className="timeline">
+            {timeline?.map((item, index) => (
+              <div key={index} className="t-item">
+                <div className="yr">{item.year}</div>
+                <h4>{item.title}</h4>
+                <p>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="section-content">
+        <div className="wrap">
+          <div className="section-head">
+            <div className="eyebrow">What we believe</div>
+            <h2>Values that shape how we build</h2>
+          </div>
+          <div className="values-grid">
+            {displayValues.map((val, idx) => (
+              <div key={val.id || idx} className="value">
+                <h4>{val.title}</h4>
+                <p>{val.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Visit The Lab */}
+      <section className="section-content">
+        <div className="wrap">
+          <div className="section-head">
+            <div className="eyebrow">Where we are</div>
+            <h2>Visit our research lab</h2>
+          </div>
+          <div className="loc-card">
+            <div className="loc-info">
+              <h3>{companyName}</h3>
+              <div className="loc-row">
+                <div className="ic">🏢</div>
+                <div><b>Head office</b><p>{address}</p></div>
+              </div>
+              <div className="loc-row">
+                <div className="ic">✉️</div>
+                <div><b>Email</b><p><a href={`mailto:${email}`}>{email}</a></p></div>
+              </div>
+              <div className="loc-row">
+                <div className="ic">📞</div>
+                <div><b>Phone</b><p><a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a></p></div>
+              </div>
+              <div className="loc-row">
+                <div className="ic">🕒</div>
+                <div><b>Hours</b><p>{hours}</p></div>
+              </div>
+              <Link to="/contact" className="btn btn-dark" style={{ marginTop: '8px' }}>Get directions &amp; contact &rarr;</Link>
+            </div>
+            <div className="map-panel">
+              <div className="pin">
+                <div className="dot"></div>
+                <b style={{ display: 'block', marginBottom: '4px', fontSize: '16px' }}>{mapLocationName}</b>
+                <span>{mapCoordinates}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
