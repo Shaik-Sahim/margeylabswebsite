@@ -5,6 +5,7 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../services/firebase';
 import { useToast } from '../context/ToastContext';
 import { Building2, Mail, Briefcase, Phone, Send, ArrowRight } from 'lucide-react';
+import GoogleMapEmbed from '../components/GoogleMapEmbed';
 
 export default function Contact() {
   const dispatch = useDispatch();
@@ -99,6 +100,9 @@ export default function Contact() {
             <div className="loc-row"><div className="ic"><Mail size={17} strokeWidth={1.8} aria-hidden="true" /></div><div><b>General &amp; Admin</b><p><a href={`mailto:${email}`}>{email}</a></p></div></div>
             <div className="loc-row"><div className="ic"><Briefcase size={17} strokeWidth={1.8} aria-hidden="true" /></div><div><b>Operations &amp; Delivery</b><p><a href={`mailto:${operationsEmail}`}>{operationsEmail}</a></p></div></div>
             <div className="loc-row"><div className="ic"><Phone size={17} strokeWidth={1.8} aria-hidden="true" /></div><div><b>Phone</b><p><a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a></p></div></div>
+            <div style={{ height: '200px', borderRadius: '10px', overflow: 'hidden', border: '1px solid var(--line)', margin: '8px 0 14px', background: 'var(--paper)' }}>
+              <GoogleMapEmbed address={address} title="Margey Labs Bengaluru Office - Google Maps" />
+            </div>
             <a 
               href={mapUrl} 
               target="_blank" 

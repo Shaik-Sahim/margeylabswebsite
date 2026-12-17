@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { Building2, Mail, Phone, Clock, ArrowRight } from 'lucide-react';
+import GoogleMapEmbed from '../components/GoogleMapEmbed';
 
 export default function About() {
   const { timeline, values, settings } = useSelector((state) => state.content);
@@ -15,8 +16,6 @@ export default function About() {
   const operationsEmail = settings?.operationsEmail || settings?.partnersEmail || 'operations@margeylabs.in';
   const phone = settings?.phone || '+91 40 4567 8900';
   const hours = settings?.hours || 'Monday – Friday, 9:30am – 6:30pm IST';
-  const mapLocationName = settings?.mapLocationName || 'Marathahalli, Bengaluru';
-  const mapCoordinates = settings?.mapCoordinates || '12.9569° N, 77.7011° E • Outer Ring Road';
 
   const defaultValues = [
     { title: "Ship with clarity", text: "Working software and transparent milestones beat endless slide decks. We deliver testable increments every sprint." },
@@ -117,11 +116,7 @@ export default function About() {
               </Link>
             </div>
             <div className="map-panel">
-              <div className="pin">
-                <div className="dot"></div>
-                <b style={{ display: 'block', marginBottom: '4px', fontSize: '16px' }}>{mapLocationName}</b>
-                <span>{mapCoordinates}</span>
-              </div>
+              <GoogleMapEmbed address={address} title="Margey Labs Bengaluru Office - Google Maps" />
             </div>
           </div>
         </div>
