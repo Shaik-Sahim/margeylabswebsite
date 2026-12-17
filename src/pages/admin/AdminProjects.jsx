@@ -39,7 +39,7 @@ export default function AdminProjects({ autoOpenModal, onClearIntent }) {
     } else {
       setFormData({
         title: '',
-        category: 'Applied AI',
+        category: 'Web Platforms',
         status: 'In production',
         year: '',
         client: '',
@@ -105,7 +105,7 @@ export default function AdminProjects({ autoOpenModal, onClearIntent }) {
       <div className="admin-card">
         <div className="admin-card-head">
           <div>
-            <h3>All R&D Projects</h3>
+            <h3>All Software Projects</h3>
             <p style={{ margin: '4px 0 0', fontSize: '13.5px', color: 'var(--admin-slate)' }}>Manage project titles, technology tags, case studies, and featured flags</p>
           </div>
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
@@ -184,12 +184,13 @@ export default function AdminProjects({ autoOpenModal, onClearIntent }) {
                 <div className="form-group">
                   <label>Category *</label>
                   <select name="category" value={formData.category} onChange={handleChange} required>
-                    <option value="Applied AI">Applied AI</option>
-                    <option value="Energy Systems">Energy Systems</option>
-                    <option value="Robotics">Robotics</option>
-                    <option value="Security">Security</option>
-                    <option value="Health Tech">Health Tech</option>
-                    <option value="Product Design">Product Design</option>
+                    <option value="Web Platforms">Web Platforms</option>
+                    <option value="Enterprise Software">Enterprise Software</option>
+                    <option value="Mobile & Web Apps">Mobile &amp; Web Apps</option>
+                    <option value="AI & Automation">AI &amp; Automation</option>
+                    <option value="Cloud & Security">Cloud &amp; Security</option>
+                    <option value="Health Tech Software">Health Tech Software</option>
+                    <option value="UI/UX & Product Design">UI/UX &amp; Product Design</option>
                   </select>
                 </div>
                 <div className="form-group">
@@ -212,11 +213,11 @@ export default function AdminProjects({ autoOpenModal, onClearIntent }) {
                 </div>
                 <div className="form-group">
                   <label>Our Engineering Role</label>
-                  <input type="text" name="role" value={formData.role} onChange={handleChange} placeholder="e.g. Full-stack: model, firmware, hardware" />
+                  <input type="text" name="role" value={formData.role} onChange={handleChange} placeholder="e.g. Full-stack architecture, UI/UX & cloud deployment" />
                 </div>
                 <div className="form-group full">
                   <label>Technology Tags (comma separated)</label>
-                  <input type="text" name="tags" value={Array.isArray(formData.tags) ? formData.tags.join(', ') : formData.tags} onChange={handleTagsChange} placeholder="e.g. Edge AI, Embedded, Computer Vision, Power Electronics, IoT" />
+                  <input type="text" name="tags" value={Array.isArray(formData.tags) ? formData.tags.join(', ') : formData.tags} onChange={handleTagsChange} placeholder="e.g. React, Next.js, Node.js, PostgreSQL, AWS, AI" />
                 </div>
                 <div className="form-group full">
                   <label>Summary *</label>
@@ -228,7 +229,7 @@ export default function AdminProjects({ autoOpenModal, onClearIntent }) {
                 </div>
                 <div className="form-group full">
                   <label>Our Technical Approach</label>
-                  <textarea name="approach" value={formData.approach || ''} onChange={handleChange} placeholder="Architecture, algorithms, hardware design..."></textarea>
+                  <textarea name="approach" value={formData.approach || ''} onChange={handleChange} placeholder="Architecture, APIs, cloud stack, and implementation details..."></textarea>
                 </div>
                 <div className="form-group full">
                   <label>Outcome &amp; Field Results</label>

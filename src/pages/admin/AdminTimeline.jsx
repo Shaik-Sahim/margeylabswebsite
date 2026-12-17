@@ -115,7 +115,7 @@ export default function AdminTimeline() {
                 </div>
                 <div className="form-group">
                   <label>Milestone Title *</label>
-                  <input type="text" name="title" value={formData.title} onChange={handleChange} required placeholder="e.g. Global R&D Expansion" />
+                  <input type="text" name="title" value={formData.title} onChange={handleChange} required placeholder="e.g. Cloud & AI Services Expansion" />
                 </div>
                 <div className="form-group full">
                   <label>Description *</label>

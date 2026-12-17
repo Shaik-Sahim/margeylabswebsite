@@ -13,7 +13,7 @@ export default function Footer() {
             <div className="foot-brand">
               <img src={logo} alt="Margey Labs Logo" />
             </div>
-            <p>{settings?.footerDescription || 'Margey Labs Pvt Limited is an applied R&D studio designing AI, embedded, and robotics systems that ship.'}</p>
+            <p>{settings?.footerDescription || 'Margey Labs Pvt Limited is a software development and IT services company delivering custom web, mobile, cloud, and AI solutions.'}</p>
           </div>
           <div>
             <h4>Company</h4>
@@ -25,12 +25,12 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Work</h4>
+            <h4>Services</h4>
             <ul>
               <li><Link to="/projects">All projects</Link></li>
-              <li><Link to="/projects">Applied AI Systems</Link></li>
-              <li><Link to="/projects">Embedded &amp; BMS</Link></li>
-              <li><Link to="/projects">Grid &amp; Telemetry</Link></li>
+              <li><Link to="/projects">Web &amp; SaaS Platforms</Link></li>
+              <li><Link to="/projects">Enterprise &amp; Cloud</Link></li>
+              <li><Link to="/projects">AI &amp; Automation</Link></li>
             </ul>
           </div>
           <div>

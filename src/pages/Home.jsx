@@ -173,11 +173,11 @@ export default function Home() {
   const { projects, capabilities, settings } = useSelector((state) => state.content);
   const [selectedProject, setSelectedProject] = useState(null);
 
-  const heroEyebrow = settings?.heroEyebrow || 'Margey Labs Pvt Limited · Applied R&D Studio';
-  const heroTitle = settings?.heroTitle || 'We turn hard problems into working systems.';
-  const heroLead = settings?.heroLead || "Margey Labs is an applied R&D studio building AI, embedded, and robotics systems for teams who need something that hasn't been built before — and need it to actually ship.";
-  const ctaTitle = settings?.ctaTitle || 'Have a hard problem? We like those.';
-  const ctaText = settings?.ctaText || "Tell us what you're stuck on — we'll tell you if we can help.";
+  const heroEyebrow = settings?.heroEyebrow || 'Margey Labs Pvt Limited · Software Development & Services';
+  const heroTitle = settings?.heroTitle || 'We engineer reliable software that scales your business.';
+  const heroLead = settings?.heroLead || "Margey Labs is a software development and IT services company building custom web, mobile, cloud, and AI solutions for teams that need dependable products shipped on time.";
+  const ctaTitle = settings?.ctaTitle || "Have a software project in mind? Let's build it.";
+  const ctaText = settings?.ctaText || "Tell us about your product goals or technical requirements — we'll help you scope and ship.";
   const ctaBtnText = settings?.ctaBtnText || 'Start a conversation →';
 
   return (
@@ -335,9 +335,9 @@ export default function Home() {
       <section style={{paddingTop:0}}>
         <div className="wrap">
           <div className="section-head">
-            <div className="eyebrow">What we work on</div>
-            <h2>Six labs, one engineering culture</h2>
-            <p>Small, senior teams. Real hardware and real users, early. We pick problems where a working prototype teaches you more than a slide deck ever could.</p>
+            <div className="eyebrow">Our services</div>
+            <h2>Full-cycle software development &amp; delivery</h2>
+            <p>Dedicated product engineers, cloud architects, and UI/UX designers. We build maintainable web, mobile, cloud, and AI applications tailored to real business outcomes.</p>
           </div>
           <div className="grid3" id="capabilities">
              {capabilities?.map(cap => (

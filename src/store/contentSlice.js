@@ -2,178 +2,172 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { db, isFirebaseConfigured } from '../services/firebase'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 
-const LOCAL_STORAGE_KEY = 'ml_site_data_v3';
+const LOCAL_STORAGE_KEY = 'ml_site_data_v4';
 
 export const defaultInitialData = {
   capabilities: [
     { 
       id: "cap-1",
-      icon: "🧠", 
-      title: "Applied AI Lab", 
-      text: "Edge and cloud inference systems, from model quantization and pruning through deployment on sub-5W constrained hardware." 
+      icon: "💻", 
+      title: "Custom Software Development", 
+      text: "End-to-end full-stack web applications, enterprise portals, and scalable backend systems tailored to your business workflows." 
     },
     { 
       id: "cap-2",
-      icon: "🤖", 
-      title: "Robotics Lab", 
-      text: "Perception, motion planning, and adaptive grasping stacks for mobile and industrial robotic platforms." 
+      icon: "📱", 
+      title: "Web & Mobile App Development", 
+      text: "Fast, responsive React, Next.js, and cross-platform mobile apps engineered for reliability and seamless user experience." 
     },
     { 
       id: "cap-3",
-      icon: "⚡", 
-      title: "Energy Systems Lab", 
-      text: "Power electronics, battery management systems (BMS), and grid-edge hardware for distributed energy storage." 
+      icon: "🤖", 
+      title: "AI & Automation Solutions", 
+      text: "Custom LLM workflows, intelligent copilots, document automation, and data pipelines integrated directly into your products." 
     },
     { 
       id: "cap-4",
-      icon: "🛡️", 
-      title: "Security Lab", 
-      text: "Embedded security audits, hardware trust anchors, secure boot chains, and hardened cryptographic firmware." 
+      icon: "☁️", 
+      title: "Cloud & DevOps Engineering", 
+      text: "Cloud-native architecture, CI/CD pipelines, containerization, and high-availability deployments across AWS, GCP, and Vercel." 
     },
     { 
       id: "cap-5",
-      icon: "🩺", 
-      title: "Health Tech Lab", 
-      text: "Sensor-driven diagnostic and continuous vitals monitoring devices, engineered alongside clinical researchers." 
+      icon: "🎨", 
+      title: "UI/UX & Product Design", 
+      text: "Design systems, user journeys, and clean, conversion-focused interfaces built collaboratively with your product team." 
     },
     { 
       id: "cap-6",
-      icon: "📐", 
-      title: "Product Design", 
-      text: "Industrial design, thermal modeling, and rugged enclosure engineering that brings prototypes to mass manufacturing." 
+      icon: "🛡️", 
+      title: "API, Security & QA Engineering", 
+      text: "Hardened REST/GraphQL APIs, third-party integrations, automated test suites, and production security reviews." 
     }
   ],
   projects: [
     {
-      id: "aether",
-      title: "Aether",
-      category: "Applied AI",
+      id: "cloudpulse",
+      title: "CloudPulse SaaS",
+      category: "Web Platforms",
       featured: true,
-      summary: "An edge-AI inference stack that runs vision models on sub-5W embedded hardware.",
-      tags: ["Edge AI", "Embedded", "Computer Vision"],
-      year: "2023 – Present",
-      client: "Internal product",
-      role: "Full-stack: model, firmware, hardware",
+      summary: "A multi-tenant B2B operations and real-time analytics platform built for distributed service teams.",
+      tags: ["React", "Node.js", "PostgreSQL"],
+      year: "2024 – Present",
+      client: "Enterprise SaaS Client",
+      role: "Full-stack architecture, UI/UX & cloud deployment",
       status: "In production",
-      challenge: "Teams building battery-powered devices needed real-time object detection but couldn't spare the power or memory budget that typical inference runtimes demand.",
-      approach: "We built a quantization and pruning pipeline tuned for ARM Cortex-M and RISC-V targets, paired with a minimal runtime with no dynamic allocation, so a full detection model fits in under 400KB of RAM.",
-      outcome: "Aether now runs in three shipping products across two customers, sustaining 18fps detection at under 5W, with zero cloud dependency."
+      challenge: "The client's legacy spreadsheets and siloed tools caused reporting delays and manual errors across regional operations teams.",
+      approach: "We engineered a modular React and Node.js SaaS platform with role-based access control, real-time dashboards, and automated billing workflows.",
+      outcome: "Reduced manual reporting effort by 70% and onboarded 40+ enterprise customer teams with 99.95% uptime."
     },
     {
-      id: "voltra",
-      title: "Voltra",
-      category: "Energy Systems",
+      id: "finflow",
+      title: "FinFlow API Gateway",
+      category: "Enterprise Software",
       featured: true,
-      summary: "A modular battery management system for distributed solar-plus-storage installations.",
-      tags: ["Power Electronics", "IoT", "Firmware"],
+      summary: "A high-throughput payment orchestration and automated reconciliation backend for fintech partners.",
+      tags: ["TypeScript", "Microservices", "Redis"],
       year: "2024",
-      client: "Energy sector partner",
-      role: "Hardware design, firmware, cloud telemetry",
-      status: "Deployed, 40+ sites",
-      challenge: "The client's existing BMS couldn't scale past a handful of battery racks without losing per-cell visibility, making fault diagnosis slow and expensive.",
-      approach: "We designed a daisy-chained cell-monitoring board with isolated CAN communication, and a firmware layer that reports cell-level health to a lightweight telemetry service in near real time.",
-      outcome: "Sites using Voltra report faults 6x faster on average, and the design has since scaled to installations with over 200 battery racks."
+      client: "Fintech Services Partner",
+      role: "Backend engineering, API integrations & DevOps",
+      status: "In production",
+      challenge: "Growing transaction volumes created settlement bottlenecks and inconsistent webhook handling across multiple payment providers.",
+      approach: "We designed an idempotent TypeScript API gateway backed by Redis queues and automated daily ledger reconciliation jobs.",
+      outcome: "Cut settlement discrepancies to near zero and scaled cleanly to handle 5x peak daily transaction throughput."
     },
     {
-      id: "lumen",
-      title: "Lumen Grid",
-      category: "Robotics",
+      id: "careconnect",
+      title: "CareConnect Portal",
+      category: "Health Tech Software",
       featured: true,
-      summary: "A smart-lighting platform with occupancy-aware, mesh-networked fixtures for industrial floors.",
-      tags: ["Mesh Networking", "Embedded", "Product Design"],
+      summary: "A digital patient intake, appointment scheduling, and teleconsultation web & mobile portal.",
+      tags: ["React Native", "Firebase", "REST APIs"],
       year: "2023 – 2024",
-      client: "Internal product, later licensed",
-      role: "End-to-end product development",
-      status: "Licensed to manufacturing partner",
-      challenge: "Warehouse operators wanted lighting that responded to actual foot traffic and forklift movement, without running new control wiring through existing facilities.",
-      approach: "Lumen Grid fixtures form a self-healing wireless mesh, using low-power radar to sense occupancy and coordinate dimming zones without a central controller.",
-      outcome: "Pilot installations cut lighting energy use by 47%. The platform was later licensed to a lighting manufacturer for commercial production."
+      client: "Healthcare Network",
+      role: "Web, mobile app & backend services",
+      status: "Deployed",
+      challenge: "Clinics struggled with fragmented appointment booking, paper intake forms, and missed follow-up notifications.",
+      approach: "We delivered a unified web and mobile portal with encrypted patient records, automated SMS/email reminders, and doctor scheduling.",
+      outcome: "Streamlined patient check-in time by 50% and reduced appointment no-shows across partner clinics."
     },
     {
-      id: "sentry",
-      title: "Sentry",
-      category: "Security",
+      id: "nexa-ai",
+      title: "NexaAI Copilot",
+      category: "AI & Automation",
       featured: false,
-      summary: "A firmware security audit toolkit for consumer IoT manufacturers.",
-      tags: ["Security", "Embedded", "Tooling"],
+      summary: "An enterprise knowledge assistant and automated support ticket triage platform.",
+      tags: ["LLMs", "RAG", "Python"],
       year: "2024 – 2025",
-      client: "Confidential (NDA)",
-      role: "Security research and tooling",
-      status: "Internal tool, client engagements ongoing",
-      challenge: "IoT manufacturers were shipping devices with known-vulnerable boot chains because manual firmware review didn't scale across product lines.",
-      approach: "Sentry automates static analysis of firmware images, flags weak or missing secure-boot configurations, and generates a prioritized remediation report.",
-      outcome: "Used across four client engagements to date, catching critical boot-chain issues before certification in every case."
+      client: "B2B Support Operations",
+      role: "AI integration, API development & web dashboard",
+      status: "In production",
+      challenge: "Support engineers spent hours searching scattered internal documentation and routing repetitive customer tickets manually.",
+      approach: "We built a retrieval-augmented generation (RAG) service connected to internal docs and CRM webhooks with human-in-the-loop review.",
+      outcome: "Automated 55% of Tier-1 ticket classification and cut average first-response time in half."
     },
     {
-      id: "pulse",
-      title: "Pulse",
-      category: "Health Tech",
+      id: "shopsphere",
+      title: "ShopSphere Commerce",
+      category: "Mobile & Web Apps",
       featured: false,
-      summary: "A wearable vitals monitor built for continuous use in low-resource clinical settings.",
-      tags: ["Wearables", "Signal Processing", "Health Tech"],
+      summary: "A headless e-commerce storefront and real-time inventory management suite for retail brands.",
+      tags: ["Next.js", "Tailwind CSS", "Stripe"],
       year: "2025",
-      client: "Clinical research partner",
-      role: "Hardware, signal processing, mobile app",
-      status: "Clinical pilot",
-      challenge: "Existing continuous monitors were too expensive or too fragile for extended use in field clinics with intermittent power and connectivity.",
-      approach: "We built a low-cost PPG and motion sensor board with on-device signal cleaning, syncing to a phone app that works fully offline and batches uploads when connectivity returns.",
-      outcome: "Currently in a 120-patient clinical pilot, with early data showing signal quality on par with clinical-grade monitors at a fraction of the cost."
+      client: "D2C Retail Partner",
+      role: "Frontend engineering, checkout & admin dashboard",
+      status: "Live",
+      challenge: "Slow monolithic storefront pages hurt mobile conversion rates during high-traffic promotional campaigns.",
+      approach: "We migrated the storefront to Next.js with edge caching, optimized checkout flows, and a unified warehouse inventory dashboard.",
+      outcome: "Improved mobile page speed scores above 95 and increased checkout conversion by 28%."
     },
     {
-      id: "forge",
-      title: "Forge",
-      category: "Robotics",
+      id: "shieldaudit",
+      title: "ShieldAudit Suite",
+      category: "Cloud & Security",
       featured: false,
-      summary: "A perception and grasping stack for bin-picking in small-batch manufacturing.",
-      tags: ["Robotics", "Computer Vision", "Manipulation"],
+      summary: "An automated CI/CD release checklist, RBAC audit, and cloud posture monitoring portal.",
+      tags: ["DevSecOps", "Docker", "GitHub Actions"],
       year: "2025 – Present",
-      client: "Manufacturing partner",
-      role: "Perception and motion planning",
-      status: "In development",
-      challenge: "Small manufacturers can't justify the cost of custom robotic cells built for a single part, but off-the-shelf bin-picking systems struggle with mixed, irregular parts.",
-      approach: "Forge combines a depth-camera perception pipeline with a grasp-planning model trained across varied part geometries, so a single cell can be redeployed across product runs.",
-      outcome: "Early trials show reliable grasp success across six distinct part types without per-part reprogramming; a factory pilot is scheduled for later this year."
+      client: "Managed Services Clients",
+      role: "Cloud architecture, automation & QA tooling",
+      status: "In production",
+      challenge: "Engineering teams lacked unified visibility into dependency vulnerabilities, environment secrets, and deployment approvals.",
+      approach: "We built automated GitHub Actions workflows and a centralized compliance dashboard tracking release checks across environments.",
+      outcome: "Standardized zero-downtime deployments across 15+ client repositories and accelerated release cycles."
     }
   ],
-  roles: [
-    { id: "role-1", title: "Embedded Software Engineer", team: "Applied AI Lab", location: "Bengaluru · On-site", type: "Full-time", experience: "2 – 5 Years", description: "Design low-latency embedded firmware, driver architectures, and hardware-accelerated ML inference kernels." },
-    { id: "role-2", title: "Robotics Perception Engineer", team: "Robotics Lab", location: "Bengaluru · On-site", type: "Full-time", experience: "3 – 6 Years", description: "Develop 3D vision, point cloud segmentation, and real-time motion trajectory generation for robotic manipulators." },
-    { id: "role-3", title: "Power Electronics Engineer", team: "Energy Systems Lab", location: "Bengaluru · On-site", type: "Full-time", experience: "2 – 5 Years", description: "Design high-efficiency DC-DC converters, isolated BMS battery monitoring hardware, and thermal solutions." },
-    { id: "role-4", title: "Firmware Security Researcher", team: "Security Lab", location: "Remote · India", type: "Full-time", experience: "4 – 8 Years", description: "Audit embedded platforms, research hardware trust roots, and build automated binary vulnerability scanners." },
-    { id: "role-5", title: "Product Designer, Hardware", team: "Product Design", location: "Bengaluru · On-site", type: "Full-time", experience: "3 – 6 Years", description: "Lead industrial design, DFM optimization, rapid 3D prototyping, and rugged IP-rated enclosure development." }
-  ],
+  roles: [],
   timeline: [
-    { year: "2023", title: "Margey Labs Founded", text: "Started as an embedded systems R&D lab in Bengaluru, prototyping custom hardware and bare-metal firmware." },
-    { year: "2024", title: "First In-House Products & Energy Systems", text: "Expanded from client R&D to proprietary platforms, launching the Lumen Grid wireless mesh lighting system and Voltra BMS." },
-    { year: "2025", title: "Applied AI Lab Launch", text: "Formed a dedicated edge machine learning group and shipped Aether, our sub-5W computer vision runtime." },
-    { year: "2026", title: "Six Interdisciplinary Labs", text: "Grew to six specialized labs across AI, robotics, energy, security, health, and design under one agile studio." }
+    { year: "2023", title: "Margey Labs Founded", text: "Started in Bengaluru as a software development and digital engineering company focused on shipping reliable web and backend systems." },
+    { year: "2024", title: "Full-Stack & Cloud Services", text: "Expanded into end-to-end SaaS platforms, API integrations, mobile app development, and managed cloud deployments." },
+    { year: "2025", title: "AI & Automation Practice", text: "Launched dedicated AI workflow integration, LLM copilot engineering, and automated QA/DevOps delivery pipelines." },
+    { year: "2026", title: "End-to-End Software Partner", text: "Delivering custom software, UI/UX design, cloud architecture, and ongoing product engineering across six core service practices." }
   ],
   team: [
-    { id: "team-1", name: "Dr. Arvind Varma", role: "Founder & CEO", bio: "15+ years in embedded systems, power architecture, and deep-tech commercialization.", avatar: "AV" },
-    { id: "team-2", name: "Priya Sundaram", role: "Head of Engineering", bio: "Ex-aerospace hardware architect leading systems engineering, firmware, and quality pipelines.", avatar: "PS" },
-    { id: "team-3", name: "Rahul Deshmukh", role: "Head of AI Research", bio: "Specializes in tinyML quantization, real-time vision algorithms, and neuromorphic edge compute.", avatar: "RD" },
-    { id: "team-4", name: "Elena Chen", role: "Head of Product & Design", bio: "Passionate about bridging ergonomics, industrial design, and mass manufacturing readiness.", avatar: "EC" }
+    { id: "team-1", name: "Arvind Varma", role: "Founder & CEO", bio: "15+ years in enterprise software architecture, SaaS delivery, and technology consulting.", avatar: "AV" },
+    { id: "team-2", name: "Priya Sundaram", role: "Head of Engineering", bio: "Software delivery leader overseeing full-stack architecture, cloud infrastructure, and engineering quality.", avatar: "PS" },
+    { id: "team-3", name: "Rahul Deshmukh", role: "Head of AI & Data", bio: "Specializes in LLM applications, enterprise automation pipelines, and scalable data backends.", avatar: "RD" },
+    { id: "team-4", name: "Elena Chen", role: "Head of Product & Design", bio: "Focused on user-centered UI/UX design, design systems, and cohesive web and mobile experiences.", avatar: "EC" }
   ],
   values: [
-    { id: "val-1", title: "Prototype early", text: "Working hardware or code beats a spec document. We build the smallest real thing first." },
-    { id: "val-2", title: "Own the outcome", text: "We stay with a project through field deployment and telemetry, not just the demo." },
-    { id: "val-3", title: "Small teams, full scope", text: "Two or three senior engineers per lab, with the direct authority to make real decisions." },
-    { id: "val-4", title: "Rigor over hype", text: "We publish what we measure on real hardware, including when an approach doesn't work." }
+    { id: "val-1", title: "Ship with clarity", text: "Working software and transparent milestones beat endless slide decks. We deliver testable increments every sprint." },
+    { id: "val-2", title: "Own the outcome", text: "We stay with your product from architecture and build through cloud launch, monitoring, and iteration." },
+    { id: "val-3", title: "Dedicated engineering squads", text: "Focused senior developers, designers, and DevOps engineers aligned directly with your business goals." },
+    { id: "val-4", title: "Quality without compromise", text: "Clean, maintainable codebases, automated testing, and security-first practices built in from day one." }
   ],
   settings: {
     companyName: "Margey Labs Pvt Limited",
-    tagline: "Innovation Studio · Engineering what's next",
-    heroEyebrow: "Margey Labs Pvt Limited · Applied R&D Studio",
-    heroTitle: "We turn hard problems into working systems.",
-    heroLead: "Margey Labs is an applied R&D studio building AI, embedded, and robotics systems for teams who need something that hasn't been built before — and need it to actually ship.",
-    ctaTitle: "Have a hard problem? We like those.",
-    ctaText: "Tell us what you're stuck on — we'll tell you if we can help.",
+    tagline: "Software Development & IT Services · Engineering scalable products",
+    heroEyebrow: "Margey Labs Pvt Limited · Software Development & Services",
+    heroTitle: "We engineer reliable software that scales your business.",
+    heroLead: "Margey Labs is a software development and IT services company building custom web, mobile, cloud, and AI solutions for teams that need dependable products shipped on time.",
+    ctaTitle: "Have a software project in mind? Let's build it.",
+    ctaText: "Tell us about your product goals or technical requirements — we'll help you scope and ship.",
     ctaBtnText: "Start a conversation →",
     
     // Contact & Office Information
     address: "4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037",
-    email: "hello@margeylabs.in",
-    partnersEmail: "partners@margeylabs.in",
+    email: "admin@margeylabs.in",
+    partnersEmail: "admin@margeylabs.in",
     phone: "+91 40 4567 8900",
     hours: "Monday – Friday, 9:30am – 6:30pm IST",
     mapLocationName: "Marathahalli, Bengaluru",
@@ -181,7 +175,7 @@ export const defaultInitialData = {
     mapUrl: "https://www.google.com/maps/search/?api=1&query=4th+Floor,+GR+Arcade,+92%2F9,+PR+Layout,+Outer+Ring+Road,+Marathahalli,+Bengaluru,+Karnataka+560037",
 
     // Footer & Social Links
-    footerDescription: "Margey Labs Pvt Limited is an applied R&D studio designing AI, embedded, and robotics systems that ship.",
+    footerDescription: "Margey Labs Pvt Limited is a software development and IT services company delivering custom web, mobile, cloud, and AI solutions.",
     footerCopyright: "© 2026 Margey Labs Pvt Limited. All rights reserved.",
     footerLocation: "Bengaluru, India",
     linkedinUrl: "https://linkedin.com",
@@ -190,16 +184,16 @@ export const defaultInitialData = {
 
     // About Page Texts
     aboutEyebrow: "About Margey Labs",
-    aboutTitle: "An R&D studio, not an agency. We keep what we build.",
-    aboutLead: "Margey Labs Pvt Limited was started by engineers who were tired of prototypes that never left the lab. We work on a small number of projects at a time, in-house, until they're something a real customer can rely on.",
+    aboutTitle: "A software engineering partner built for reliable delivery.",
+    aboutLead: "Founded in 2023, Margey Labs Pvt Limited is a full-service software development company helping startups and enterprises design, build, and scale modern digital products.",
 
     // Careers Page Texts
     careersEyebrow: "Careers & Culture",
-    careersTitle: "Build real things with small, autonomous teams",
-    careersLead: "We don't do client pitch decks or sprint theater. We engineer real systems — from custom silicon and motor drivers up to edge neural net runtimes.",
-    careersCtaTitle: "Don't see the right role?",
-    careersCtaText: "We're always excited to hear from exceptional engineers, hardware researchers, and builders.",
-    careersCtaBtnText: "Send us a speculative note →",
+    careersTitle: "Build scalable software with focused engineering teams",
+    careersLead: "We value clean architecture, pragmatic problem-solving, and dependable delivery across web, mobile, cloud, and AI projects.",
+    careersCtaTitle: "Interested in working with us?",
+    careersCtaText: "We don't have open job postings right now, but you can reach out to admin@margeylabs.in anytime and we'll keep your profile in mind for future openings.",
+    careersCtaBtnText: "Contact our team →",
 
     // Counters & Stats
     statFounded: "2023",
@@ -208,40 +202,7 @@ export const defaultInitialData = {
     statSectors: "4"
   },
   inquiries: [],
-  applications: [
-    {
-      id: "app-1",
-      name: "Aditya Nair",
-      email: "aditya.nair@example.com",
-      phone: "+91 98765 43210",
-      role: "Embedded Software Engineer",
-      experience: "4 years",
-      currentRole: "Firmware Engineer at EdgeTech Labs",
-      linkedin: "https://linkedin.com/in/aditya-nair-embed",
-      github: "https://github.com/adityanair-rtos",
-      coverNote: "I have built bare-metal ARM Cortex-M firmware, RTOS pipelines, and optimized tinyML quantized models on microcontrollers. I'm excited about Margey Labs' hands-on hardware R&D approach.",
-      resumeName: "Aditya_Nair_Resume.pdf",
-      resumeData: "",
-      createdAt: "9/2/2026, 11:30:15 AM",
-      status: "new"
-    },
-    {
-      id: "app-2",
-      name: "Sneha Mukherjee",
-      email: "sneha.m@example.com",
-      phone: "+91 98123 76540",
-      role: "Robotics Perception Engineer",
-      experience: "3.5 years",
-      currentRole: "Computer Vision Researcher at AutoBotics",
-      linkedin: "https://linkedin.com/in/sneha-mukherjee-cv",
-      github: "https://github.com/sneha-pointcloud",
-      coverNote: "Experienced in ROS2, stereo vision pipelines, 3D LiDAR point-cloud segmentation, and real-time robotic trajectory planning. Looking to ship physical robots that solve hard industry problems.",
-      resumeName: "Sneha_Mukherjee_CV.pdf",
-      resumeData: "",
-      createdAt: "9/1/2026, 3:15:42 PM",
-      status: "reviewing"
-    }
-  ]
+  applications: []
 };
 
 export const fetchContent = createAsyncThunk(

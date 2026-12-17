@@ -50,8 +50,8 @@ export default function Contact() {
   };
 
   const address = settings?.address || '4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037';
-  const email = settings?.email || 'hello@margeylabs.in';
-  const partnersEmail = settings?.partnersEmail || 'partners@margeylabs.in';
+  const email = settings?.email || 'admin@margeylabs.in';
+  const partnersEmail = settings?.partnersEmail || 'admin@margeylabs.in';
   const phone = settings?.phone || '+91 40 4567 8900';
   const mapUrl = settings?.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
@@ -61,7 +61,7 @@ export default function Contact() {
         <div className="wrap">
           <div className="eyebrow">Contact</div>
           <h1 style={{ fontSize: 'clamp(28px,4vw,44px)', maxWidth: '700px', marginBottom: '12px' }}>Let's talk about what you're building</h1>
-          <p style={{ color: 'var(--slate)', fontSize: '16px', maxWidth: '620px', marginBottom: '20px' }}>Whether it's an applied R&amp;D project, licensing, or joining a lab &mdash; send us a message below.</p>
+          <p style={{ color: 'var(--slate)', fontSize: '16px', maxWidth: '620px', marginBottom: '20px' }}>Whether it's custom software development, web &amp; mobile apps, cloud engineering, or AI automation &mdash; send us a message below.</p>
         </div>
       </section>
       <section className="section-content">
@@ -97,7 +97,7 @@ export default function Contact() {
             <h3 style={{ fontSize: '19px', marginBottom: '24px' }}>Other ways to reach us</h3>
             <div className="loc-row"><div className="ic">🏢</div><div><b>Head office</b><p>{address}</p></div></div>
             <div className="loc-row"><div className="ic">✉️</div><div><b>General enquiries</b><p><a href={`mailto:${email}`}>{email}</a></p></div></div>
-            <div className="loc-row"><div className="ic">💼</div><div><b>Partnerships &amp; R&amp;D</b><p><a href={`mailto:${partnersEmail}`}>{partnersEmail}</a></p></div></div>
+            <div className="loc-row"><div className="ic">💼</div><div><b>Client Services &amp; Partnerships</b><p><a href={`mailto:${partnersEmail}`}>{partnersEmail}</a></p></div></div>
             <div className="loc-row"><div className="ic">📞</div><div><b>Phone</b><p><a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a></p></div></div>
             <a 
               href={mapUrl} 

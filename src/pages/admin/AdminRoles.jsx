@@ -70,7 +70,7 @@ export default function AdminRoles({ autoOpenModal, onClearIntent }) {
         <div className="admin-card-head">
           <div>
             <h3>Careers & Open Positions</h3>
-            <p style={{ margin: '4px 0 0', fontSize: '13.5px', color: 'var(--admin-slate)' }}>Manage open engineering and research roles</p>
+            <p style={{ margin: '4px 0 0', fontSize: '13.5px', color: 'var(--admin-slate)' }}>Manage open software engineering and service roles</p>
           </div>
           <button className="btn btn-primary btn-sm" onClick={() => openModal()}>+ Post New Role</button>
         </div>
@@ -79,7 +79,7 @@ export default function AdminRoles({ autoOpenModal, onClearIntent }) {
             <thead>
               <tr>
                 <th>Job Title</th>
-                <th>Lab / Team</th>
+                <th>Team / Practice</th>
                 <th>Location</th>
                 <th>Type</th>
                 <th>Experience</th>
@@ -118,11 +118,11 @@ export default function AdminRoles({ autoOpenModal, onClearIntent }) {
               <div className="form-grid">
                 <div className="form-group">
                   <label>Job Title *</label>
-                  <input type="text" name="title" value={formData.title} onChange={handleChange} required placeholder="e.g. Embedded Software Engineer" />
+                  <input type="text" name="title" value={formData.title} onChange={handleChange} required placeholder="e.g. Full-Stack Software Engineer" />
                 </div>
                 <div className="form-group">
-                  <label>Lab / Team *</label>
-                  <input type="text" name="team" value={formData.team} onChange={handleChange} required placeholder="e.g. Applied AI Lab" />
+                  <label>Team / Practice *</label>
+                  <input type="text" name="team" value={formData.team} onChange={handleChange} required placeholder="e.g. Web & Cloud Engineering" />
                 </div>
                 <div className="form-group">
                   <label>Location *</label>
@@ -133,7 +133,7 @@ export default function AdminRoles({ autoOpenModal, onClearIntent }) {
                   <select name="type" value={formData.type} onChange={handleChange} required>
                     <option value="Full-time">Full-time</option>
                     <option value="Part-time">Part-time</option>
-                    <option value="Contract / R&D">Contract / R&D</option>
+                    <option value="Contract">Contract</option>
                     <option value="Internship">Internship</option>
                   </select>
                 </div>

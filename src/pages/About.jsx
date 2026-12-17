@@ -5,22 +5,22 @@ export default function About() {
   const { timeline, values, settings } = useSelector((state) => state.content);
 
   const aboutEyebrow = settings?.aboutEyebrow || 'About Margey Labs';
-  const aboutTitle = settings?.aboutTitle || 'An R&D studio, not an agency. We keep what we build.';
-  const aboutLead = settings?.aboutLead || "Margey Labs Pvt Limited was started by engineers who were tired of prototypes that never left the lab. We work on a small number of projects at a time, in-house, until they're something a real customer can rely on.";
+  const aboutTitle = settings?.aboutTitle || 'A software engineering partner built for reliable delivery.';
+  const aboutLead = settings?.aboutLead || "Founded in 2023, Margey Labs Pvt Limited is a full-service software development company helping startups and enterprises design, build, and scale modern digital products.";
 
   const companyName = settings?.companyName || 'Margey Labs Pvt Limited';
   const address = settings?.address || '4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037';
-  const email = settings?.email || 'hello@margeylabs.in';
+  const email = settings?.email || 'admin@margeylabs.in';
   const phone = settings?.phone || '+91 40 4567 8900';
   const hours = settings?.hours || 'Monday – Friday, 9:30am – 6:30pm IST';
   const mapLocationName = settings?.mapLocationName || 'Marathahalli, Bengaluru';
   const mapCoordinates = settings?.mapCoordinates || '12.9569° N, 77.7011° E • Outer Ring Road';
 
   const defaultValues = [
-    { title: "Prototype early", text: "Working hardware or code beats a spec document. We build the smallest real thing first." },
-    { title: "Own the outcome", text: "We stay with a project through field deployment and telemetry, not just the demo." },
-    { title: "Small teams, full scope", text: "Two or three senior engineers per lab, with the direct authority to make real decisions." },
-    { title: "Rigor over hype", text: "We publish what we measure on real hardware, including when an approach doesn't work." }
+    { title: "Ship with clarity", text: "Working software and transparent milestones beat endless slide decks. We deliver testable increments every sprint." },
+    { title: "Own the outcome", text: "We stay with your product from architecture and build through cloud launch, monitoring, and iteration." },
+    { title: "Dedicated engineering squads", text: "Focused senior developers, designers, and DevOps engineers aligned directly with your business goals." },
+    { title: "Quality without compromise", text: "Clean, maintainable codebases, automated testing, and security-first practices built in from day one." }
   ];
 
   const displayValues = values?.length ? values : defaultValues;
@@ -72,12 +72,12 @@ export default function About() {
         </div>
       </section>
 
-      {/* Visit The Lab */}
+      {/* Visit Our Office */}
       <section className="section-content">
         <div className="wrap">
           <div className="section-head">
             <div className="eyebrow">Where we are</div>
-            <h2>Visit our research lab</h2>
+            <h2>Visit our Bengaluru office</h2>
           </div>
           <div className="loc-card">
             <div className="loc-info">

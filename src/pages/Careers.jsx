@@ -27,12 +27,12 @@ export default function Careers() {
     resumeData: ''
   });
 
-  const careersEyebrow = settings?.careersEyebrow || 'Careers';
-  const careersTitle = settings?.careersTitle || 'Build things that ship, not slideware';
-  const careersLead = settings?.careersLead || "We're a focused studio, so every engineer owns real scope from day one. Below are our current open opportunities.";
-  const careersCtaTitle = settings?.careersCtaTitle || "Don't see the right role?";
-  const careersCtaText = settings?.careersCtaText || "We're always excited to hear from exceptional engineers, hardware researchers, and builders.";
-  const careersCtaBtnText = settings?.careersCtaBtnText || "Send us a speculative note →";
+  const careersEyebrow = settings?.careersEyebrow || 'Careers & Culture';
+  const careersTitle = settings?.careersTitle || 'Build scalable software with focused engineering teams';
+  const careersLead = settings?.careersLead || "We value clean architecture, pragmatic problem-solving, and dependable delivery across web, mobile, cloud, and AI projects.";
+  const careersCtaTitle = settings?.careersCtaTitle || "Interested in working with us?";
+  const careersCtaText = settings?.careersCtaText || "We don't have open job postings right now, but you can reach out to admin@margeylabs.in anytime and we'll keep your profile in mind for future openings.";
+  const careersCtaBtnText = settings?.careersCtaBtnText || "Contact our team →";
 
   const openApplyModal = (roleTitle = 'General Application') => {
     setSelectedRoleTitle(roleTitle);
@@ -133,7 +133,12 @@ export default function Careers() {
               </div>
             ))}
             {(!roles || roles.length === 0) && (
-              <p style={{ color: 'var(--slate)' }}>No open roles at the moment.</p>
+              <div className="card" style={{ cursor: 'default', textAlign: 'center', padding: '36px 24px' }}>
+                <h3 style={{ marginBottom: '8px' }}>No open positions right now</h3>
+                <p style={{ maxWidth: '520px', margin: '0 auto' }}>
+                  We are not actively hiring at the moment. New engineering and service roles will be posted here as openings become available.
+                </p>
+              </div>
             )}
           </div>
 
@@ -237,7 +242,7 @@ export default function Careers() {
                       name="currentRole" 
                       value={formData.currentRole} 
                       onChange={handleInputChange} 
-                      placeholder="e.g. Firmware Engineer at EdgeTech" 
+                      placeholder="e.g. Full-Stack Developer at TechCorp" 
                     />
                   </div>
 
@@ -287,7 +292,7 @@ export default function Careers() {
                       rows="3" 
                       value={formData.coverNote} 
                       onChange={handleInputChange} 
-                      placeholder="Tell us what systems or hardware you love to build..." 
+                      placeholder="Tell us about the software projects or tech stack you enjoy building..." 
                     ></textarea>
                   </div>
                 </div>

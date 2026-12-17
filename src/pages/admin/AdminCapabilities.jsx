@@ -42,10 +42,10 @@ export default function AdminCapabilities({ autoOpenModal, onClearIntent }) {
     try {
       dispatch(saveCapability(formData));
       await dispatch(saveContent());
-      showToast('Lab capability saved', 'success');
+      showToast('Service capability saved', 'success');
       closeModal();
     } catch (err) {
-      showToast('Error saving lab capability', 'error');
+      showToast('Error saving service capability', 'error');
     }
   };
 
@@ -56,10 +56,10 @@ export default function AdminCapabilities({ autoOpenModal, onClearIntent }) {
       try {
         dispatch(deleteCapability(deleteConfirmId));
         await dispatch(saveContent());
-        showToast('Lab capability removed', 'info');
+        showToast('Service capability removed', 'info');
         setDeleteConfirmId(null);
       } catch (err) {
-        showToast('Error deleting lab capability', 'error');
+        showToast('Error deleting service capability', 'error');
       }
     }
   };
@@ -69,17 +69,17 @@ export default function AdminCapabilities({ autoOpenModal, onClearIntent }) {
       <div className="admin-card">
         <div className="admin-card-head">
           <div>
-            <h3>Research Labs & Capabilities</h3>
-            <p style={{ margin: '4px 0 0', fontSize: '13.5px', color: 'var(--admin-slate)' }}>Manage the six research labs and their focus descriptions</p>
+            <h3>Services &amp; Capabilities</h3>
+            <p style={{ margin: '4px 0 0', fontSize: '13.5px', color: 'var(--admin-slate)' }}>Manage software development services and their descriptions</p>
           </div>
-          <button className="btn btn-primary btn-sm" onClick={() => openModal()}>+ Add Lab</button>
+          <button className="btn btn-primary btn-sm" onClick={() => openModal()}>+ Add Service</button>
         </div>
         <div className="table-responsive">
           <table className="admin-table">
             <thead>
               <tr>
                 <th>Icon</th>
-                <th>Lab Name</th>
+                <th>Service Name</th>
                 <th>Description</th>
                 <th style={{ textAlign: 'right' }}>Actions</th>
               </tr>
@@ -109,52 +109,49 @@ export default function AdminCapabilities({ autoOpenModal, onClearIntent }) {
         <div className="modal-overlay" id="capability-modal" style={{ display: 'flex' }}>
           <div className="modal-card">
             <div className="modal-header">
-              <h3 id="cap-modal-title">{formData.id ? 'Edit Lab' : 'Add Lab / Capability'}</h3>
+              <h3 id="cap-modal-title">{formData.id ? 'Edit Service' : 'Add Service / Capability'}</h3>
               <button className="modal-close" onClick={closeModal}>&times;</button>
             </div>
             <form id="capability-form" onSubmit={handleSave}>
               <div className="form-grid">
                 <div className="form-group">
-                  <label>Lab Title *</label>
-                  <input type="text" name="title" value={formData.title} onChange={handleChange} required placeholder="e.g. Applied AI Lab" />
+                  <label>Service Title *</label>
+                  <input type="text" name="title" value={formData.title} onChange={handleChange} required placeholder="e.g. Custom Software Development" />
                 </div>
                 <div className="form-group">
-                  <label>Lab Icon *</label>
+                  <label>Service Icon *</label>
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <div style={{ width: '42px', height: '42px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--paper)', border: '1px solid var(--admin-line)', fontSize: '20px', flexShrink: 0 }}>
-                      {formData.icon || '⚙️'}
+                      {formData.icon || '💻'}
                     </div>
                     <select 
                       name="icon" 
-                      value={formData.icon || '⚙️'} 
+                      value={formData.icon || '💻'} 
                       onChange={handleChange} 
                       required
                       style={{ flex: 1 }}
                     >
-                      <option value="🧠">🧠 Applied AI &amp; Neural Systems</option>
-                      <option value="🤖">🤖 Robotics &amp; Autonomous Systems</option>
-                      <option value="⚡">⚡ Energy Systems &amp; Power Electronics</option>
-                      <option value="🛡️">🛡️ Embedded Security &amp; Firmware</option>
-                      <option value="🩺">🩺 Health Tech &amp; Bio-Sensors</option>
-                      <option value="📐">📐 Product Design &amp; CAD</option>
-                      <option value="🔬">🔬 Quantum &amp; Applied Physics</option>
-                      <option value="📡">📡 IoT &amp; Telecommunications</option>
-                      <option value="🛰️">🛰️ Aerospace &amp; Spatial Systems</option>
-                      <option value="👁️">👁️ Computer Vision &amp; Optics</option>
-                      <option value="⚙️">⚙️ Hardware &amp; Embedded Systems</option>
-                      <option value="🔋">🔋 Battery &amp; Energy Storage</option>
-                      <option value="💡">💡 Frontier R&amp;D &amp; Innovation</option>
-                      <option value="🌐">🌐 Distributed Cloud &amp; Edge</option>
+                      <option value="💻">💻 Custom Software Development</option>
+                      <option value="📱">📱 Web &amp; Mobile Apps</option>
+                      <option value="🤖">🤖 AI &amp; Automation</option>
+                      <option value="☁️">☁️ Cloud &amp; DevOps</option>
+                      <option value="🎨">🎨 UI/UX &amp; Product Design</option>
+                      <option value="🛡️">🛡️ API, Security &amp; QA</option>
+                      <option value="🧠">🧠 Data &amp; Machine Learning</option>
+                      <option value="⚡">⚡ High-Performance APIs</option>
+                      <option value="⚙️">⚙️ System Integrations</option>
+                      <option value="🌐">🌐 SaaS &amp; Web Platforms</option>
+                      <option value="💡">💡 Technology Consulting</option>
                     </select>
                   </div>
                 </div>
                 <div className="form-group full">
                   <label>Description *</label>
-                  <textarea name="text" value={formData.text} onChange={handleChange} required placeholder="What engineering capabilities does this lab offer?"></textarea>
+                  <textarea name="text" value={formData.text} onChange={handleChange} required placeholder="What engineering services does this practice deliver?"></textarea>
                 </div>
               </div>
               <div className="btnrow">
-                <button type="submit" className="btn btn-primary">Save Lab</button>
+                <button type="submit" className="btn btn-primary">Save Service</button>
                 <button type="button" className="btn btn-ghost" onClick={closeModal}>Cancel</button>
               </div>
             </form>
@@ -170,7 +167,7 @@ export default function AdminCapabilities({ autoOpenModal, onClearIntent }) {
               <button className="modal-close" onClick={() => setDeleteConfirmId(null)}>&times;</button>
             </div>
             <div style={{ marginBottom: '24px', fontSize: '14px', color: 'var(--admin-slate)' }}>
-              Are you sure you want to permanently delete this lab capability? This action cannot be undone.
+              Are you sure you want to permanently delete this service capability? This action cannot be undone.
             </div>
             <div className="btnrow">
               <button className="btn btn-danger" onClick={handleDelete}>Yes, Delete</button>

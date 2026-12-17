@@ -16,33 +16,33 @@ const SITE_URL = 'https://margeylabs.in';
 
 const ROUTE_META = {
   '/': {
-    title: 'Margey Labs — Applied R&D Studio | AI, Robotics & Embedded Systems',
+    title: 'Margey Labs — Software Development & IT Services Company',
     description:
-      'Margey Labs Pvt Limited is an applied R&D engineering studio in Bengaluru building AI, embedded hardware, energy systems, security, health tech, and robotics products that ship.',
+      'Margey Labs Pvt Limited is a software development and IT services company in Bengaluru delivering custom web applications, mobile apps, cloud engineering, UI/UX design, and AI solutions.',
     robots: 'index, follow',
   },
   '/about': {
-    title: 'About Margey Labs — Applied R&D Studio in Bengaluru',
+    title: 'About Margey Labs — Software Development & Services in Bengaluru',
     description:
-      'Learn about Margey Labs Pvt Limited, our milestones, engineering values, and Bengaluru applied R&D lab.',
+      'Learn about Margey Labs Pvt Limited, founded in 2023 in Bengaluru, our engineering values, milestones, and software delivery approach.',
     robots: 'index, follow',
   },
   '/projects': {
     title: 'Projects & Case Studies — Margey Labs',
     description:
-      'Explore Margey Labs projects across Applied AI, Energy Systems, Robotics, Security, and Health Tech.',
+      'Explore software development case studies by Margey Labs across Web Platforms, Enterprise Software, Mobile Apps, AI & Automation, and Cloud Engineering.',
     robots: 'index, follow',
   },
   '/careers': {
     title: 'Careers — Margey Labs',
     description:
-      'Join Margey Labs in Bengaluru. Explore open engineering roles across Applied AI, Robotics, Power Electronics, Security, and Product Design.',
+      'Explore software engineering opportunities and team culture at Margey Labs Pvt Limited in Bengaluru.',
     robots: 'index, follow',
   },
   '/contact': {
-    title: 'Contact Margey Labs — Start a Conversation',
+    title: 'Contact Margey Labs — Start a Project',
     description:
-      'Get in touch with Margey Labs Pvt Limited for applied R&D collaborations, licensing, or engineering enquiries.',
+      'Get in touch with Margey Labs Pvt Limited at admin@margeylabs.in for custom software development, cloud engineering, or IT consulting services.',
     robots: 'index, follow',
   },
   '/admin': {
@@ -92,7 +92,7 @@ function App() {
 
     // Instant cross-tab real-time sync when admin changes anything
     const handleStorageChange = (e) => {
-      if (e.key === 'ml_site_data_v3') {
+      if (e.key === 'ml_site_data_v4') {
         dispatch(fetchContent());
       }
     };

@@ -15,8 +15,8 @@ export default function Projects() {
       <section className="page-hero" style={{ paddingBottom: '12px' }}>
         <div className="wrap">
           <div className="eyebrow">Our work</div>
-          <h1 style={{ fontSize: 'clamp(28px,4vw,44px)', maxWidth: '700px', marginBottom: '12px' }}>Innovative projects, built end to end</h1>
-          <p style={{ color: 'var(--slate)', fontSize: '16px', maxWidth: '620px', marginBottom: '18px' }}>From early hardware prototype to deployed telemetry. Click into any project for full architectural breakdown.</p>
+          <h1 style={{ fontSize: 'clamp(28px,4vw,44px)', maxWidth: '700px', marginBottom: '12px' }}>Software products, built end to end</h1>
+          <p style={{ color: 'var(--slate)', fontSize: '16px', maxWidth: '620px', marginBottom: '18px' }}>From architecture and UI/UX design to production cloud deployment. Click into any project for full engineering details.</p>
           <div className="filters">
             {categories.map(cat => (
               <button 

@@ -177,17 +177,17 @@ export default function AdminSettings() {
                   name="email" 
                   value={formData.email || ''} 
                   onChange={handleChange} 
-                  placeholder="hello@margeylabs.in" 
+                  placeholder="admin@margeylabs.in" 
                 />
               </div>
               <div className="form-group">
-                <label>Partnerships & R&D Email</label>
+                <label>Client Services &amp; Partnerships Email</label>
                 <input 
                   type="email" 
                   name="partnersEmail" 
                   value={formData.partnersEmail || ''} 
                   onChange={handleChange} 
-                  placeholder="partners@margeylabs.in" 
+                  placeholder="admin@margeylabs.in" 
                 />
               </div>
               <div className="form-group">
@@ -267,7 +267,7 @@ export default function AdminSettings() {
                   value={formData.footerDescription || ''} 
                   onChange={handleChange} 
                   rows="3"
-                  placeholder="Margey Labs Pvt Limited is an applied R&D studio designing AI, embedded, and robotics systems that ship."
+                  placeholder="Margey Labs Pvt Limited is a software development and IT services company delivering custom web, mobile, cloud, and AI solutions."
                 ></textarea>
               </div>
               <div className="form-group">
@@ -363,7 +363,7 @@ export default function AdminSettings() {
                   name="heroEyebrow" 
                   value={formData.heroEyebrow || ''} 
                   onChange={handleChange} 
-                  placeholder="Margey Labs Pvt Limited · Applied R&D Studio" 
+                  placeholder="Margey Labs Pvt Limited · Software Development & Services" 
                 />
               </div>
               <div className="form-group full">
@@ -432,7 +432,7 @@ export default function AdminSettings() {
                 <input type="text" name="statProjects" value={formData.statProjects || ''} onChange={handleChange} />
               </div>
               <div className="form-group">
-                <label>Active Labs Counter</label>
+                <label>Service Practices Counter</label>
                 <input type="text" name="statLabs" value={formData.statLabs || ''} onChange={handleChange} />
               </div>
               <div className="form-group">
@@ -601,7 +601,7 @@ const FIREBASE_CONFIG = {
                   rows="4" 
                   value={valueForm.text} 
                   onChange={e => setValueForm({ ...valueForm, text: e.target.value })} 
-                  placeholder="Working hardware or code beats a spec document..." 
+                  placeholder="Working software and clear milestones beat endless slide decks..." 
                 ></textarea>
               </div>
               <div className="btnrow" style={{ justifyContent: 'flex-end', marginTop: '16px' }}>
