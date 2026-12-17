@@ -1,5 +1,6 @@
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { LayoutGrid, Linkedin, Twitter, Github } from 'lucide-react';
 import logo from '../assets/images/logo.png';
 
 export default function Footer() {
@@ -34,19 +35,25 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>Admin &amp; Connect</h4>
+            <h4>Portal &amp; Connect</h4>
             <ul style={{ marginBottom: '16px' }}>
               <li>
                 <Link to="/admin" style={{ color: 'var(--cyan)', fontWeight: '600', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 9h4"/><path d="M15 15h4"/></svg>
-                  Admin Content Portal
+                  <LayoutGrid size={14} strokeWidth={2} aria-hidden="true" />
+                  Admin Portal
                 </Link>
               </li>
             </ul>
             <div className="social">
-              <a href={settings?.linkedinUrl || "https://linkedin.com"} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
-              <a href={settings?.twitterUrl || "https://twitter.com"} target="_blank" rel="noopener noreferrer" aria-label="Twitter / X">𝕏</a>
-              <a href={settings?.githubUrl || "https://github.com"} target="_blank" rel="noopener noreferrer" aria-label="GitHub">gh</a>
+              <a href={settings?.linkedinUrl || "https://linkedin.com"} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <Linkedin size={15} strokeWidth={2} aria-hidden="true" />
+              </a>
+              <a href={settings?.twitterUrl || "https://twitter.com"} target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                <Twitter size={15} strokeWidth={2} aria-hidden="true" />
+              </a>
+              <a href={settings?.githubUrl || "https://github.com"} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <Github size={15} strokeWidth={2} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

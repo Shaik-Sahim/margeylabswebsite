@@ -1,5 +1,6 @@
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { Building2, Mail, Phone, Clock, ArrowRight } from 'lucide-react';
 
 export default function About() {
   const { timeline, values, settings } = useSelector((state) => state.content);
@@ -11,6 +12,7 @@ export default function About() {
   const companyName = settings?.companyName || 'Margey Labs Pvt Limited';
   const address = settings?.address || '4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037';
   const email = settings?.email || 'admin@margeylabs.in';
+  const operationsEmail = settings?.operationsEmail || settings?.partnersEmail || 'operations@margeylabs.in';
   const phone = settings?.phone || '+91 40 4567 8900';
   const hours = settings?.hours || 'Monday – Friday, 9:30am – 6:30pm IST';
   const mapLocationName = settings?.mapLocationName || 'Marathahalli, Bengaluru';
@@ -83,22 +85,36 @@ export default function About() {
             <div className="loc-info">
               <h3>{companyName}</h3>
               <div className="loc-row">
-                <div className="ic">🏢</div>
+                <div className="ic"><Building2 size={17} strokeWidth={1.8} aria-hidden="true" /></div>
                 <div><b>Head office</b><p>{address}</p></div>
               </div>
               <div className="loc-row">
-                <div className="ic">✉️</div>
-                <div><b>Email</b><p><a href={`mailto:${email}`}>{email}</a></p></div>
+                <div className="ic"><Mail size={17} strokeWidth={1.8} aria-hidden="true" /></div>
+                <div>
+                  <b>Email</b>
+                  <p>
+                    <a href={`mailto:${email}`}>{email}</a>
+                    {operationsEmail && operationsEmail !== email && (
+                      <>
+                        {' · '}
+                        <a href={`mailto:${operationsEmail}`}>{operationsEmail}</a>
+                      </>
+                    )}
+                  </p>
+                </div>
               </div>
               <div className="loc-row">
-                <div className="ic">📞</div>
+                <div className="ic"><Phone size={17} strokeWidth={1.8} aria-hidden="true" /></div>
                 <div><b>Phone</b><p><a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a></p></div>
               </div>
               <div className="loc-row">
-                <div className="ic">🕒</div>
+                <div className="ic"><Clock size={17} strokeWidth={1.8} aria-hidden="true" /></div>
                 <div><b>Hours</b><p>{hours}</p></div>
               </div>
-              <Link to="/contact" className="btn btn-dark" style={{ marginTop: '8px' }}>Get directions &amp; contact &rarr;</Link>
+              <Link to="/contact" className="btn btn-dark" style={{ marginTop: '8px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <span>Get directions &amp; contact</span>
+                <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+              </Link>
             </div>
             <div className="map-panel">
               <div className="pin">

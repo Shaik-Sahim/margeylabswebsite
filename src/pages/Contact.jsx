@@ -3,8 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addInquiry, saveContent } from '../store/contentSlice';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../services/firebase';
-import { Link } from 'react-router-dom';
 import { useToast } from '../context/ToastContext';
+import { Building2, Mail, Briefcase, Phone, Send, ArrowRight } from 'lucide-react';
 
 export default function Contact() {
   const dispatch = useDispatch();
@@ -51,7 +51,7 @@ export default function Contact() {
 
   const address = settings?.address || '4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037';
   const email = settings?.email || 'admin@margeylabs.in';
-  const partnersEmail = settings?.partnersEmail || 'admin@margeylabs.in';
+  const operationsEmail = settings?.operationsEmail || settings?.partnersEmail || 'operations@margeylabs.in';
   const phone = settings?.phone || '+91 40 4567 8900';
   const mapUrl = settings?.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 
@@ -84,8 +84,8 @@ export default function Contact() {
               <textarea id="cf-message" required placeholder="Tell us about your challenge or engineering requirements..." value={formData.message} onChange={e => setFormData({...formData, message: e.target.value})}></textarea>
             </div>
             <button className="btn btn-primary" type="submit" style={{ width: '100%', justifyContent: 'center', padding: '14px' }}>
-              Send message
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <span>Send message</span>
+              <Send size={15} strokeWidth={2.2} aria-hidden="true" />
             </button>
             {status === 'success' && (
               <div className="form-success show" style={{ marginTop: '16px' }}>
@@ -94,19 +94,20 @@ export default function Contact() {
             )}
           </form>
           <div className="contact-info-card">
-            <h3 style={{ fontSize: '19px', marginBottom: '24px' }}>Other ways to reach us</h3>
-            <div className="loc-row"><div className="ic">🏢</div><div><b>Head office</b><p>{address}</p></div></div>
-            <div className="loc-row"><div className="ic">✉️</div><div><b>General enquiries</b><p><a href={`mailto:${email}`}>{email}</a></p></div></div>
-            <div className="loc-row"><div className="ic">💼</div><div><b>Client Services &amp; Partnerships</b><p><a href={`mailto:${partnersEmail}`}>{partnersEmail}</a></p></div></div>
-            <div className="loc-row"><div className="ic">📞</div><div><b>Phone</b><p><a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a></p></div></div>
+            <h3 style={{ fontSize: '19px', marginBottom: '24px' }}>Direct contact</h3>
+            <div className="loc-row"><div className="ic"><Building2 size={17} strokeWidth={1.8} aria-hidden="true" /></div><div><b>Head office</b><p>{address}</p></div></div>
+            <div className="loc-row"><div className="ic"><Mail size={17} strokeWidth={1.8} aria-hidden="true" /></div><div><b>General &amp; Admin</b><p><a href={`mailto:${email}`}>{email}</a></p></div></div>
+            <div className="loc-row"><div className="ic"><Briefcase size={17} strokeWidth={1.8} aria-hidden="true" /></div><div><b>Operations &amp; Delivery</b><p><a href={`mailto:${operationsEmail}`}>{operationsEmail}</a></p></div></div>
+            <div className="loc-row"><div className="ic"><Phone size={17} strokeWidth={1.8} aria-hidden="true" /></div><div><b>Phone</b><p><a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a></p></div></div>
             <a 
               href={mapUrl} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn btn-dark" 
-              style={{ width: '100%', justifyContent: 'center', marginTop: '8px', display: 'flex', textAlign: 'center' }}
+              style={{ width: '100%', justifyContent: 'center', marginTop: '8px', display: 'flex', textAlign: 'center', gap: '8px' }}
             >
-              View location on map &rarr;
+              <span>View location on map</span>
+              <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
             </a>
           </div>
         </div>

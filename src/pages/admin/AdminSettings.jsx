@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { saveSettings, saveValue, deleteValue, saveContent } from '../../store/contentSlice';
 import { useToast } from '../../context/ToastContext';
+import { Building2, Globe, Layout, FileText, Heart, Cloud } from 'lucide-react';
 
 export default function AdminSettings() {
   const { settings, values } = useSelector(state => state.content);
@@ -30,7 +31,11 @@ export default function AdminSettings() {
   const handleSave = async (e) => {
     e.preventDefault();
     try {
-      dispatch(saveSettings(formData));
+      const payload = {
+        ...formData,
+        partnersEmail: formData.operationsEmail || formData.partnersEmail
+      };
+      dispatch(saveSettings(payload));
       await dispatch(saveContent());
       showToast('Settings saved', 'success');
       setSavedNotice('Changes saved successfully & live across the site!');
@@ -116,33 +121,34 @@ export default function AdminSettings() {
         borderBottom: '1px solid var(--admin-line)' 
       }}>
         {[
-          { id: 'contact', label: '🏢 Contact & Office', icon: '📍' },
-          { id: 'footer', label: '📄 Footer & Socials', icon: '🔗' },
-          { id: 'hero', label: '🏠 Hero & Home', icon: '✨' },
-          { id: 'about_careers', label: '💡 About & Careers', icon: '📝' },
-          { id: 'values', label: '💎 Values & Culture', icon: '🎯' },
-          { id: 'firebase', label: '⚡ Firebase & Cloud', icon: '☁️' },
-        ].map(tab => (
+          { id: 'contact', label: 'Contact & Office', Icon: Building2 },
+          { id: 'footer', label: 'Footer & Socials', Icon: Globe },
+          { id: 'hero', label: 'Hero & Home', Icon: Layout },
+          { id: 'about_careers', label: 'About & Careers', Icon: FileText },
+          { id: 'values', label: 'Values & Culture', Icon: Heart },
+          { id: 'firebase', label: 'Firebase & Cloud', Icon: Cloud },
+        ].map(({ id, label, Icon }) => (
           <button
-            key={tab.id}
+            key={id}
             type="button"
-            onClick={() => setActiveSection(tab.id)}
+            onClick={() => setActiveSection(id)}
             style={{
               padding: '8px 16px',
               borderRadius: '8px',
-              border: activeSection === tab.id ? '1.5px solid var(--admin-blue)' : '1px solid var(--admin-line)',
-              background: activeSection === tab.id ? 'rgba(30, 111, 224, 0.1)' : '#FFFFFF',
-              color: activeSection === tab.id ? 'var(--admin-blue)' : 'var(--admin-ink)',
-              fontWeight: activeSection === tab.id ? '700' : '500',
+              border: activeSection === id ? '1.5px solid var(--admin-blue)' : '1px solid var(--admin-line)',
+              background: activeSection === id ? 'rgba(30, 111, 224, 0.1)' : '#FFFFFF',
+              color: activeSection === id ? 'var(--admin-blue)' : 'var(--admin-ink)',
+              fontWeight: activeSection === id ? '700' : '500',
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '6px',
+              gap: '7px',
               fontSize: '13.5px',
               transition: 'all 0.15s ease'
             }}
           >
-            <span>{tab.label}</span>
+            <Icon size={15} strokeWidth={2} />
+            <span>{label}</span>
           </button>
         ))}
       </div>
@@ -171,7 +177,7 @@ export default function AdminSettings() {
                 />
               </div>
               <div className="form-group">
-                <label>General Enquiries Email</label>
+                <label>General &amp; Admin Email</label>
                 <input 
                   type="email" 
                   name="email" 
@@ -181,13 +187,13 @@ export default function AdminSettings() {
                 />
               </div>
               <div className="form-group">
-                <label>Client Services &amp; Partnerships Email</label>
+                <label>Operations &amp; Delivery Email</label>
                 <input 
                   type="email" 
-                  name="partnersEmail" 
-                  value={formData.partnersEmail || ''} 
+                  name="operationsEmail" 
+                  value={formData.operationsEmail ?? formData.partnersEmail ?? ''} 
                   onChange={handleChange} 
-                  placeholder="admin@margeylabs.in" 
+                  placeholder="operations@margeylabs.in" 
                 />
               </div>
               <div className="form-group">
@@ -406,7 +412,7 @@ export default function AdminSettings() {
                   name="ctaBtnText" 
                   value={formData.ctaBtnText || ''} 
                   onChange={handleChange} 
-                  placeholder="Start a conversation →" 
+                  placeholder="Start a conversation" 
                 />
               </div>
               <div className="form-group full">

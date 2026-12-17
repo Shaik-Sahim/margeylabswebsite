@@ -1,6 +1,7 @@
 import { useSelector } from 'react-redux';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 export default function Projects() {
   const { projects } = useSelector((state) => state.content);
@@ -59,7 +60,8 @@ export default function Projects() {
                       setSelectedProject(project);
                     }}
                   >
-                    View case study &rarr;
+                    <span>View case study</span>
+                    <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -145,8 +147,9 @@ export default function Projects() {
                 <button type="button" className="btn btn-ghost" onClick={() => setSelectedProject(null)}>
                   Close Case Study
                 </button>
-                <Link to="/contact" className="btn btn-primary" onClick={() => setSelectedProject(null)}>
-                  Discuss a similar build &rarr;
+                <Link to="/contact" className="btn btn-primary" onClick={() => setSelectedProject(null)} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <span>Discuss a similar build</span>
+                  <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
                 </Link>
               </div>
             </div>

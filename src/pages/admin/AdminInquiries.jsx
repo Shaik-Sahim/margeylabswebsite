@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { markInquiryRead, deleteInquiry, saveContent } from '../../store/contentSlice';
 import { useToast } from '../../context/ToastContext';
+import { Mail } from 'lucide-react';
 
 export default function AdminInquiries({ selectedInqId, onClearIntent }) {
   const { inquiries } = useSelector(state => state.content);
@@ -145,8 +146,9 @@ export default function AdminInquiries({ selectedInqId, onClearIntent }) {
               </div>
 
               <div style={{ borderTop: '1px solid var(--admin-line)', paddingTop: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
-                <a href={`mailto:${selectedInq.email}?subject=Re: Inquiry from ${selectedInq.name}`} className="btn btn-primary">
-                  Reply via Email ✉️
+                <a href={`mailto:${selectedInq.email}?subject=Re: Inquiry from ${selectedInq.name}`} className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <Mail size={15} strokeWidth={2} />
+                  <span>Reply via Email</span>
                 </a>
                 <button type="button" className="btn btn-ghost" onClick={() => setSelectedInq(null)}>Close</button>
               </div>

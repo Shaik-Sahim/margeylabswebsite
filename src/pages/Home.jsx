@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import ServiceIcon from '../components/ServiceIcon';
 
 function HeroSignal() {
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, isHovered: false });
@@ -174,11 +176,11 @@ export default function Home() {
   const [selectedProject, setSelectedProject] = useState(null);
 
   const heroEyebrow = settings?.heroEyebrow || 'Margey Labs Pvt Limited · Software Development & Services';
-  const heroTitle = settings?.heroTitle || 'We engineer reliable software that scales your business.';
-  const heroLead = settings?.heroLead || "Margey Labs is a software development and IT services company building custom web, mobile, cloud, and AI solutions for teams that need dependable products shipped on time.";
-  const ctaTitle = settings?.ctaTitle || "Have a software project in mind? Let's build it.";
-  const ctaText = settings?.ctaText || "Tell us about your product goals or technical requirements — we'll help you scope and ship.";
-  const ctaBtnText = settings?.ctaBtnText || 'Start a conversation →';
+  const heroTitle = settings?.heroTitle || 'We build reliable software that scales with your business.';
+  const heroLead = settings?.heroLead || "Margey Labs is a Bengaluru-based software development and IT services company delivering custom web, mobile, cloud, and AI products.";
+  const ctaTitle = settings?.ctaTitle || 'Have a software project in mind?';
+  const ctaText = settings?.ctaText || 'Share your product goals or technical requirements and our team will get back to you.';
+  const ctaBtnText = settings?.ctaBtnText || 'Start a conversation';
 
   return (
     <main id="home" className="screen active">
@@ -208,7 +210,10 @@ export default function Home() {
               <div className="eyebrow">Featured work</div>
               <h2>A few things we've built recently</h2>
             </div>
-            <Link to="/projects" className="btn btn-dark">All projects &rarr;</Link>
+            <Link to="/projects" className="btn btn-dark" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              All projects
+              <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+            </Link>
           </div>
           <div className="grid3" id="featured-projects">
             {projects?.filter(p => p.featured).slice(0, 3).map(project => (
@@ -237,7 +242,8 @@ export default function Home() {
                       setSelectedProject(project);
                     }}
                   >
-                    View case study &rarr;
+                    <span>View case study</span>
+                    <ArrowRight size={14} strokeWidth={2} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -323,8 +329,9 @@ export default function Home() {
                 <button type="button" className="btn btn-ghost" onClick={() => setSelectedProject(null)}>
                   Close Case Study
                 </button>
-                <Link to="/contact" className="btn btn-primary" onClick={() => setSelectedProject(null)}>
-                  Discuss a similar build &rarr;
+                <Link to="/contact" className="btn btn-primary" onClick={() => setSelectedProject(null)} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                  <span>Discuss a similar build</span>
+                  <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -342,7 +349,7 @@ export default function Home() {
           <div className="grid3" id="capabilities">
              {capabilities?.map(cap => (
                <div key={cap.id} className="card">
-                 <div className="cap-icon">{cap.icon || '⚙️'}</div>
+                 <div className="cap-icon"><ServiceIcon name={cap.icon} size={22} /></div>
                  <h3>{cap.title}</h3>
                  <p>{cap.text}</p>
                </div>
@@ -357,7 +364,10 @@ export default function Home() {
             <h2>{ctaTitle}</h2>
             <p>{ctaText}</p>
             <div className="btnrow">
-              <Link to="/contact" className="btn btn-primary">{ctaBtnText}</Link>
+              <Link to="/contact" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <span>{ctaBtnText}</span>
+                <ArrowRight size={16} strokeWidth={2.2} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>

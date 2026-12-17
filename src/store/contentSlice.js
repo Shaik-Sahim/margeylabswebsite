@@ -2,45 +2,45 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import { db, isFirebaseConfigured } from '../services/firebase'
 import { doc, getDoc, setDoc } from 'firebase/firestore'
 
-const LOCAL_STORAGE_KEY = 'ml_site_data_v4';
+const LOCAL_STORAGE_KEY = 'ml_site_data_v5';
 
 export const defaultInitialData = {
   capabilities: [
     { 
       id: "cap-1",
-      icon: "💻", 
+      icon: "code", 
       title: "Custom Software Development", 
-      text: "End-to-end full-stack web applications, enterprise portals, and scalable backend systems tailored to your business workflows." 
+      text: "Full-stack web applications, internal tools, and scalable backend systems built around your workflows." 
     },
     { 
       id: "cap-2",
-      icon: "📱", 
+      icon: "mobile", 
       title: "Web & Mobile App Development", 
-      text: "Fast, responsive React, Next.js, and cross-platform mobile apps engineered for reliability and seamless user experience." 
+      text: "Fast React, Next.js, and cross-platform mobile apps engineered for reliability and clean user experience." 
     },
     { 
       id: "cap-3",
-      icon: "🤖", 
+      icon: "ai", 
       title: "AI & Automation Solutions", 
-      text: "Custom LLM workflows, intelligent copilots, document automation, and data pipelines integrated directly into your products." 
+      text: "Practical LLM integrations, document processing, and workflow automation connected directly to your stack." 
     },
     { 
       id: "cap-4",
-      icon: "☁️", 
+      icon: "cloud", 
       title: "Cloud & DevOps Engineering", 
-      text: "Cloud-native architecture, CI/CD pipelines, containerization, and high-availability deployments across AWS, GCP, and Vercel." 
+      text: "Cloud infrastructure, CI/CD pipelines, containerization, and dependable deployments on AWS, GCP, and Vercel." 
     },
     { 
       id: "cap-5",
-      icon: "🎨", 
+      icon: "design", 
       title: "UI/UX & Product Design", 
-      text: "Design systems, user journeys, and clean, conversion-focused interfaces built collaboratively with your product team." 
+      text: "Design systems, user flows, and responsive interfaces crafted collaboratively with your product team." 
     },
     { 
       id: "cap-6",
-      icon: "🛡️", 
+      icon: "security", 
       title: "API, Security & QA Engineering", 
-      text: "Hardened REST/GraphQL APIs, third-party integrations, automated test suites, and production security reviews." 
+      text: "Reliable REST and GraphQL APIs, third-party integrations, automated testing, and application security reviews." 
     }
   ],
   projects: [
@@ -156,18 +156,19 @@ export const defaultInitialData = {
   ],
   settings: {
     companyName: "Margey Labs Pvt Limited",
-    tagline: "Software Development & IT Services · Engineering scalable products",
+    tagline: "Software Development & IT Services",
     heroEyebrow: "Margey Labs Pvt Limited · Software Development & Services",
-    heroTitle: "We engineer reliable software that scales your business.",
-    heroLead: "Margey Labs is a software development and IT services company building custom web, mobile, cloud, and AI solutions for teams that need dependable products shipped on time.",
-    ctaTitle: "Have a software project in mind? Let's build it.",
-    ctaText: "Tell us about your product goals or technical requirements — we'll help you scope and ship.",
-    ctaBtnText: "Start a conversation →",
+    heroTitle: "We build reliable software that scales with your business.",
+    heroLead: "Margey Labs is a Bengaluru-based software development and IT services company delivering custom web, mobile, cloud, and AI products.",
+    ctaTitle: "Have a software project in mind?",
+    ctaText: "Share your product goals or technical requirements and our team will get back to you.",
+    ctaBtnText: "Start a conversation",
     
     // Contact & Office Information
     address: "4th Floor, GR Arcade, 92/9, PR Layout, Outer Ring Road, Marathahalli, Bengaluru, Karnataka 560037",
     email: "admin@margeylabs.in",
-    partnersEmail: "admin@margeylabs.in",
+    operationsEmail: "operations@margeylabs.in",
+    partnersEmail: "operations@margeylabs.in",
     phone: "+91 40 4567 8900",
     hours: "Monday – Friday, 9:30am – 6:30pm IST",
     mapLocationName: "Marathahalli, Bengaluru",
@@ -192,8 +193,8 @@ export const defaultInitialData = {
     careersTitle: "Build scalable software with focused engineering teams",
     careersLead: "We value clean architecture, pragmatic problem-solving, and dependable delivery across web, mobile, cloud, and AI projects.",
     careersCtaTitle: "Interested in working with us?",
-    careersCtaText: "We don't have open job postings right now, but you can reach out to admin@margeylabs.in anytime and we'll keep your profile in mind for future openings.",
-    careersCtaBtnText: "Contact our team →",
+    careersCtaText: "We don't have open job postings right now, but you can reach out to admin@margeylabs.in or operations@margeylabs.in anytime.",
+    careersCtaBtnText: "Contact our team",
 
     // Counters & Stats
     statFounded: "2023",

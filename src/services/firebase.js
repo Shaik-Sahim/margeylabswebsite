@@ -66,7 +66,7 @@ if (isFirebaseConfigured) {
         if (yes) analyticsInstance = getAnalytics(app);
       }).catch(() => {});
     }
-    console.log("⚡ Firebase Auth connected live:", activeConfig.projectId);
+    console.log("Firebase Auth connected live:", activeConfig.projectId);
   } catch (err) {
     console.error("Firebase Auth initialization error:", err);
   }

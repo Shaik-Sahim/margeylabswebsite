@@ -91,12 +91,12 @@ export default function Admin() {
   const [showRegisterOption, setShowRegisterOption] = useState(false);
 
   const formatAuthError = (err) => {
-    console.error("🔒 Firebase Auth Error Details:", { code: err?.code, message: err?.message, err });
+    console.error("Firebase Auth Error Details:", { code: err?.code, message: err?.message, err });
     const code = err?.code || '';
     const msg = err?.message || '';
 
     if (code === 'auth/operation-not-allowed' || msg.includes('OPERATION_NOT_ALLOWED')) {
-      return '⚠️ Email/Password sign-in is disabled in your Firebase Console! Enable it at: Firebase Console -> Authentication -> Sign-in method -> Email/Password -> Enable.';
+      return 'Email/Password sign-in is disabled in your Firebase Console. Enable it under Authentication -> Sign-in method.';
     }
     if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found' || msg.includes('INVALID_LOGIN_CREDENTIALS') || msg.includes('EMAIL_NOT_FOUND')) {
       return 'Invalid email/password, or account does not exist yet in project margey-labs.';
@@ -158,7 +158,7 @@ export default function Admin() {
     } catch (err) {
       const code = err?.code || '';
       if (code === 'auth/email-already-in-use') {
-        setError('⚠️ This email already exists in Firebase Auth! The password entered is incorrect. Click "Forgot password?" to reset your password or re-enter your password.');
+        setError('This email already exists in Firebase Auth. The password entered is incorrect. Click "Forgot password?" to reset it.');
         setShowRegisterOption(false);
       } else {
         setError(formatAuthError(err));
@@ -184,7 +184,7 @@ export default function Admin() {
     setIsSubmitting(true);
     try {
       await loginWithGoogle(rememberMe);
-      showToast(isFirebaseConfigured ? '⚡ Signed in with Google (Firebase Live)!' : 'Signed in with Google', 'success');
+      showToast(isFirebaseConfigured ? 'Signed in with Google (Firebase Live)' : 'Signed in with Google', 'success');
     } catch (err) {
       setError(formatAuthError(err));
       showToast('Google sign-in failed', 'error');
@@ -411,7 +411,7 @@ export default function Admin() {
                   {authMode === 'register' ? 'Creating Account...' : 'Signing in...'}
                 </span>
               ) : (
-                <>{authMode === 'register' ? '⚡ Create Account & Sign In →' : 'Sign In to Dashboard →'}</>
+                <>{authMode === 'register' ? 'Create Account & Sign In' : 'Sign In to Dashboard'}</>
               )}
             </button>
           </form>
@@ -433,7 +433,7 @@ export default function Admin() {
                 onClick={() => setShowConfigModal(true)}
                 style={{ background: 'none', border: 'none', color: '#64748B', fontSize: '12px', cursor: 'pointer', textDecoration: 'underline' }}
               >
-                ⚡ Configure Firebase Connection
+                Configure Firebase Connection
               </button>
             )}
             <Link to="/">&larr; Back to public website</Link>
@@ -445,7 +445,7 @@ export default function Admin() {
           <div className="modal-backdrop" style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }}>
             <div className="modal-card" style={{ background: '#0F172A', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '14px', padding: '24px', width: '90%', maxWidth: '480px', color: '#fff' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <h3 style={{ margin: 0, fontSize: '18px', color: '#fff' }}>⚡ Connect Firebase Project</h3>
+                <h3 style={{ margin: 0, fontSize: '18px', color: '#fff' }}>Connect Firebase Project</h3>
                 <button type="button" onClick={() => setShowConfigModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: '20px', cursor: 'pointer' }}>&times;</button>
               </div>
               <p style={{ fontSize: '12px', color: '#94a3b8', margin: '0 0 16px 0', lineHeight: '1.4' }}>

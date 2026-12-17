@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { updateApplicationStatus, deleteApplication, saveContent } from '../../store/contentSlice';
 import { useToast } from '../../context/ToastContext';
+import { FileText, Mail } from 'lucide-react';
 
 export default function AdminApplications({ selectedAppId, onClearIntent }) {
   const { applications } = useSelector(state => state.content);
@@ -218,7 +219,8 @@ export default function AdminApplications({ selectedAppId, onClearIntent }) {
                             cursor: 'pointer'
                           }}
                         >
-                          📄 {app.resumeName}
+                          <FileText size={12} strokeWidth={2} style={{ display: 'inline', marginRight: '4px', verticalAlign: 'text-bottom' }} />
+                          {app.resumeName}
                         </button>
                       )}
                     </div>
@@ -345,7 +347,10 @@ export default function AdminApplications({ selectedAppId, onClearIntent }) {
                 <div>
                   <h4 style={{ margin: '0 0 6px', fontSize: '13.5px' }}>Uploaded Resume Document</h4>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', background: '#F0FDF4', border: '1px solid #BBF7D0', borderRadius: '8px' }}>
-                    <span style={{ fontSize: '13px', fontWeight: '600', color: '#166534' }}>📄 {selectedApp.resumeName}</span>
+                    <span style={{ fontSize: '13px', fontWeight: '600', color: '#166534', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <FileText size={14} strokeWidth={2} />
+                      {selectedApp.resumeName}
+                    </span>
                     {selectedApp.resumeData ? (
                       <a href={selectedApp.resumeData} download={selectedApp.resumeName} className="btn btn-primary btn-sm">Download Resume</a>
                     ) : (
@@ -373,8 +378,9 @@ export default function AdminApplications({ selectedAppId, onClearIntent }) {
                   </select>
                 </div>
                 <div style={{ display: 'flex', gap: '8px' }}>
-                  <a href={`mailto:${selectedApp.email}?subject=Margey Labs Application: ${selectedApp.role}`} className="btn btn-primary btn-sm">
-                    Reply via Email ✉️
+                  <a href={`mailto:${selectedApp.email}?subject=Margey Labs Application: ${selectedApp.role}`} className="btn btn-primary btn-sm" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                    <Mail size={14} strokeWidth={2} />
+                    <span>Reply via Email</span>
                   </a>
                   <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSelectedApp(null)}>Close</button>
                 </div>

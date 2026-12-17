@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { saveCapability, deleteCapability, saveContent } from '../../store/contentSlice';
 import { useToast } from '../../context/ToastContext';
+import ServiceIcon, { SERVICE_ICON_OPTIONS } from '../../components/ServiceIcon';
 
 export default function AdminCapabilities({ autoOpenModal, onClearIntent }) {
   const { capabilities } = useSelector(state => state.content);
@@ -25,7 +26,7 @@ export default function AdminCapabilities({ autoOpenModal, onClearIntent }) {
     if (cap) {
       setFormData(cap);
     } else {
-      setFormData({ title: '', icon: '⚙️', text: '' });
+      setFormData({ title: '', icon: 'code', text: '' });
     }
     setIsModalOpen(true);
   };
@@ -88,7 +89,9 @@ export default function AdminCapabilities({ autoOpenModal, onClearIntent }) {
               {capabilities?.map(c => (
                 <tr key={c.id}>
                   <td>
-                    <div className="cap-icon" style={{ width: '36px', height: '36px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--paper)', border: '1px solid var(--admin-line)' }}>{c.icon}</div>
+                    <div className="cap-icon" style={{ width: '36px', height: '36px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--paper)', border: '1px solid var(--admin-line)', marginBottom: 0 }}>
+                      <ServiceIcon name={c.icon} size={18} />
+                    </div>
                   </td>
                   <td><b>{c.title}</b></td>
                   <td style={{ maxWidth: '340px', fontSize: '13.5px', color: 'var(--admin-slate)' }}>{c.text}</td>
@@ -121,27 +124,19 @@ export default function AdminCapabilities({ autoOpenModal, onClearIntent }) {
                 <div className="form-group">
                   <label>Service Icon *</label>
                   <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                    <div style={{ width: '42px', height: '42px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--paper)', border: '1px solid var(--admin-line)', fontSize: '20px', flexShrink: 0 }}>
-                      {formData.icon || '💻'}
+                    <div style={{ width: '42px', height: '42px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--paper)', border: '1px solid var(--admin-line)', color: 'var(--blue)', flexShrink: 0 }}>
+                      <ServiceIcon name={formData.icon || 'code'} size={20} />
                     </div>
                     <select 
                       name="icon" 
-                      value={formData.icon || '💻'} 
+                      value={formData.icon || 'code'} 
                       onChange={handleChange} 
                       required
                       style={{ flex: 1 }}
                     >
-                      <option value="💻">💻 Custom Software Development</option>
-                      <option value="📱">📱 Web &amp; Mobile Apps</option>
-                      <option value="🤖">🤖 AI &amp; Automation</option>
-                      <option value="☁️">☁️ Cloud &amp; DevOps</option>
-                      <option value="🎨">🎨 UI/UX &amp; Product Design</option>
-                      <option value="🛡️">🛡️ API, Security &amp; QA</option>
-                      <option value="🧠">🧠 Data &amp; Machine Learning</option>
-                      <option value="⚡">⚡ High-Performance APIs</option>
-                      <option value="⚙️">⚙️ System Integrations</option>
-                      <option value="🌐">🌐 SaaS &amp; Web Platforms</option>
-                      <option value="💡">💡 Technology Consulting</option>
+                      {SERVICE_ICON_OPTIONS.map(opt => (
+                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                      ))}
                     </select>
                   </div>
                 </div>

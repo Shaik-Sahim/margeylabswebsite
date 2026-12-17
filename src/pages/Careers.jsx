@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { Building2, MapPin, Briefcase, Clock, Check, ArrowRight } from 'lucide-react';
 import { addApplication, saveContent } from '../store/contentSlice';
 import { useToast } from '../context/ToastContext';
 
@@ -31,8 +32,8 @@ export default function Careers() {
   const careersTitle = settings?.careersTitle || 'Build scalable software with focused engineering teams';
   const careersLead = settings?.careersLead || "We value clean architecture, pragmatic problem-solving, and dependable delivery across web, mobile, cloud, and AI projects.";
   const careersCtaTitle = settings?.careersCtaTitle || "Interested in working with us?";
-  const careersCtaText = settings?.careersCtaText || "We don't have open job postings right now, but you can reach out to admin@margeylabs.in anytime and we'll keep your profile in mind for future openings.";
-  const careersCtaBtnText = settings?.careersCtaBtnText || "Contact our team →";
+  const careersCtaText = settings?.careersCtaText || "We don't have open job postings right now, but you can reach out to admin@margeylabs.in or operations@margeylabs.in anytime.";
+  const careersCtaBtnText = settings?.careersCtaBtnText || "Contact our team";
 
   const openApplyModal = (roleTitle = 'General Application') => {
     setSelectedRoleTitle(roleTitle);
@@ -115,10 +116,10 @@ export default function Careers() {
                   <h3>{role.title}</h3>
                   <p>{role.description}</p>
                   <div className="role-meta">
-                    <span>🏢 {role.team}</span>
-                    <span>📍 {role.location}</span>
-                    <span>💼 {role.type}</span>
-                    <span>⏳ {role.experience || '2 – 5 Years'}</span>
+                    <span><Building2 size={14} strokeWidth={1.8} aria-hidden="true" /> {role.team}</span>
+                    <span><MapPin size={14} strokeWidth={1.8} aria-hidden="true" /> {role.location}</span>
+                    <span><Briefcase size={14} strokeWidth={1.8} aria-hidden="true" /> {role.type}</span>
+                    <span><Clock size={14} strokeWidth={1.8} aria-hidden="true" /> {role.experience || '2 – 5 Years'}</span>
                   </div>
                 </div>
                 <div style={{ alignSelf: 'center', flexShrink: 0 }}>
@@ -126,8 +127,10 @@ export default function Careers() {
                     type="button" 
                     className="btn btn-dark"
                     onClick={() => openApplyModal(role.title)}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                   >
-                    Apply now &rarr;
+                    <span>Apply now</span>
+                    <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -146,8 +149,9 @@ export default function Careers() {
             <h2>{careersCtaTitle}</h2>
             <p>{careersCtaText}</p>
             <div className="btnrow" style={{ marginTop: '16px' }}>
-              <Link to="/contact" className="btn btn-primary">
-                {careersCtaBtnText}
+              <Link to="/contact" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <span>{careersCtaBtnText}</span>
+                <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -279,8 +283,9 @@ export default function Careers() {
                       />
                     </div>
                     {formData.resumeName && (
-                      <span style={{ fontSize: '12.5px', color: '#059669', display: 'inline-block', marginTop: '6px', fontWeight: '500' }}>
-                        ✓ Selected file: {formData.resumeName}
+                      <span style={{ fontSize: '12.5px', color: '#059669', display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '6px', fontWeight: '500' }}>
+                        <Check size={14} strokeWidth={2.5} aria-hidden="true" />
+                        <span>Selected file: {formData.resumeName}</span>
                       </span>
                     )}
                   </div>
@@ -302,7 +307,7 @@ export default function Careers() {
                     Cancel
                   </button>
                   <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-                    {isSubmitting ? 'Submitting...' : 'Submit Application →'}
+                    {isSubmitting ? 'Submitting...' : 'Submit Application'}
                   </button>
                 </div>
               </form>
